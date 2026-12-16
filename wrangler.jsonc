@@ -13,11 +13,11 @@
   },
   // Quote requests
   "d1_databases": [
-    { "binding": "DB", "database_name": "elcics-quotes", "migrations_dir": "migrations" }
+    { "binding": "DB", "database_name": "elcics-quotes", "database_id": "0c68f036-30e0-44b1-9e37-0879d4d97e4a", "migrations_dir": "migrations" }
   ],
   // Uploaded electricity bills (private, only served through /admin)
   "kv_namespaces": [
-    { "binding": "BILLS" }
+    { "binding": "BILLS", "id": "882a15710e5d4feeb34b57229b335057" }
   ],
   // Daily tidy-up of spam records and expired sign-ins (4 am in Trinidad)
   "triggers": { "crons": ["0 8 * * *"] },
