@@ -66,7 +66,13 @@ async function submit(req: Request, env: AppEnv): Promise<Response> {
 
 export default {
   async fetch(req, env): Promise<Response> {
-    const { pathname } = new URL(req.url);
+    const url = new URL(req.url);
+    const { pathname } = url;
+    // Passwords and customer details only travel over https (except on this computer).
+    if (url.protocol === 'http:' && !['localhost', '127.0.0.1'].includes(url.hostname)) {
+      url.protocol = 'https:';
+      return Response.redirect(url.href, 308);
+    }
     try {
       if (pathname === '/api/quote') return await submit(req, env);
       if (pathname === '/admin' || pathname.startsWith('/admin/')) return await admin(req, env);

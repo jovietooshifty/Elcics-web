@@ -37,6 +37,8 @@ Cloudflare builds and deploys `main` on every push (`npm run elcics`, then `npx 
 
 The admin password is the Worker secret `ADMIN_PASSWORD`, at least 12 characters. Changing it signs everyone out.
 
+When the real domain moves to this Worker, turn on "Always Use HTTPS" for it in Cloudflare.
+
 ## Source material
 
 
