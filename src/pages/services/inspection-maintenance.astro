@@ -1,0 +1,73 @@
+---
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import Photo from '../../components/Photo.astro';
+import Contact from '../../components/Contact.astro';
+---
+<Base title="Inspection and maintenance | ELCICS Ltd." description="Solar system checks by a NABCEP-certified PV System Inspector.">
+
+
+<section style="background: #f1f5f3; padding: 20px 24px 96px;">
+<Nav current="services" />
+<div style="max-width: 1240px; margin: 64px auto 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 56px; align-items: center;">
+<div>
+<p style="margin: 0 0 20px; font-size: 15px; line-height: 20px; color: #5f6176;"><a href="/services/" style="font-weight: 600;">Services</a> / Inspection &amp; maintenance</p>
+<h1 class="b-h1" style="margin: 0; font: 700 64px/66px 'Schibsted Grotesk', sans-serif; letter-spacing: -0.035em;">Checks by a certified PV System Inspector.</h1>
+<p style="margin: 24px 0 0; font-size: 19px; line-height: 30px; color: #5f6176;">Keep your system safe and producing what it should. Our inspections are led by a NABCEP-certified PV System Inspector, and you get a written report afterwards.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px;"><a class="b-btn b-green" href="/quote/">Book an inspection</a><Contact class="b-btn b-outline" /></div>
+</div>
+<figure style="margin: 0;">
+<Photo priority id="SERV-05" alt="ELCICS technicians working on a rooftop solar installation" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 28px;" />
+<figcaption style="margin-top: 10px; font-size: 13px; line-height: 18px; color: #5f6176;">Rooftop solar work by ELCICS Ltd.</figcaption>
+</figure>
+</div>
+</section>
+
+<section aria-label="Credentials" style="padding: 56px 24px; border-bottom: 1px solid #dde7e0;">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 24px 56px; font-size: 15px; line-height: 22px; font-weight: 600;">
+<span style="display: flex; align-items: center; gap: 12px;"><Photo id="CERT-01" alt="" style="height: 56px; width: auto;" />NABCEP PV System Inspector</span>
+<span style="display: flex; align-items: center; gap: 12px;"><Photo id="CERT-02" alt="" style="height: 56px; width: auto;" />NABCEP PV Associate</span>
+<span style="color: #5f6176; font-weight: 500;">Studer Innotec trained, 2018</span>
+</div>
+</section>
+
+<section style="padding: 112px 24px;">
+<div style="max-width: 1240px; margin: 0 auto;">
+<h2 style="margin: 0 0 40px; font: 700 40px/44px 'Schibsted Grotesk', sans-serif; letter-spacing: -0.03em;">Who it's for</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px;">
+<div style="background: #f7f7f7; border-radius: 28px; padding: 32px;"><h3 style="margin: 0 0 10px; font: 700 22px/28px 'Schibsted Grotesk', sans-serif; letter-spacing: -0.02em;">Existing system owners</h3><p style="margin: 0; color: #5f6176; font-size: 16px; line-height: 26px;">Regular checks to catch loose connections, damage or wear early.</p></div>
+<div style="background: #f7f7f7; border-radius: 28px; padding: 32px;"><h3 style="margin: 0 0 10px; font: 700 22px/28px 'Schibsted Grotesk', sans-serif; letter-spacing: -0.02em;">Systems producing less</h3><p style="margin: 0; color: #5f6176; font-size: 16px; line-height: 26px;">If your bill has crept back up, we find out why.</p></div>
+<div style="background: #f7f7f7; border-radius: 28px; padding: 32px;"><h3 style="margin: 0 0 10px; font: 700 22px/28px 'Schibsted Grotesk', sans-serif; letter-spacing: -0.02em;">Owners planning to expand</h3><p style="margin: 0; color: #5f6176; font-size: 16px; line-height: 26px;">Check what you have before adding panels or batteries.</p></div>
+</div>
+</div>
+</section>
+
+<section style="background: #144221; color: #ffffff; padding: 112px 24px;">
+<div style="max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 56px; align-items: start;">
+<div>
+<h2 style="margin: 0; font: 700 40px/44px 'Schibsted Grotesk', sans-serif; letter-spacing: -0.03em; color: #ffffff;">What an inspection covers</h2>
+<p style="margin: 16px 0 0; color: #dde7e0;">A visit, a set of measurements and a plain-language report.</p>
+</div>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column;">
+<li style="padding: 24px 0; border-top: 1px solid #6c9778;"><p style="margin: 0; font: 600 21px/28px 'Schibsted Grotesk', sans-serif; color: #ffffff;">Visual inspection</p><p style="margin: 6px 0 0; color: #dde7e0; font-size: 16px; line-height: 26px;">Panels, mounting, cabling, inverter and batteries.</p></li>
+<li style="padding: 24px 0; border-top: 1px solid #6c9778;"><p style="margin: 0; font: 600 21px/28px 'Schibsted Grotesk', sans-serif; color: #ffffff;">Electrical testing</p><p style="margin: 6px 0 0; color: #dde7e0; font-size: 16px; line-height: 26px;">Connections, protection devices and earthing.</p></li>
+<li style="padding: 24px 0; border-top: 1px solid #6c9778;"><p style="margin: 0; font: 600 21px/28px 'Schibsted Grotesk', sans-serif; color: #ffffff;">Performance check</p><p style="margin: 6px 0 0; color: #dde7e0; font-size: 16px; line-height: 26px;">What the system produces against what it should.</p></li>
+<li style="padding: 24px 0; border-top: 1px solid #6c9778; border-bottom: 1px solid #6c9778;"><p style="margin: 0; font: 600 21px/28px 'Schibsted Grotesk', sans-serif; color: #ffffff;">Written report</p><p style="margin: 6px 0 0; color: #dde7e0; font-size: 16px; line-height: 26px;">Findings and recommended fixes, with a quote for any work needed.</p></li>
+</ol>
+</div>
+</section>
+
+<section style="padding: 112px 24px;">
+<div style="max-width: 1240px; margin: 0 auto; background: #1d5f2f; border-radius: 36px; padding: 64px clamp(28px, 6vw, 80px); display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between; color: #ffffff;">
+<div><h2 style="margin: 0; max-width: 16em; font: 700 40px/46px 'Schibsted Grotesk', sans-serif; letter-spacing: -0.03em; color: #ffffff;">Book a system check.</h2><p style="margin: 12px 0 0; color: #dde7e0;">Tell us what you have and when it was installed.</p></div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px;"><a class="b-btn b-gold" href="/quote/">Book an inspection</a><Contact class="b-btn b-ghostdark" /></div>
+</div>
+<nav aria-label="Other services" style="max-width: 1240px; margin: 64px auto 0;">
+<p style="margin: 0 0 16px; font-weight: 600;">Other services</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px;">
+<a class="b-pill" href="/services/residential-solar/">Residential solar</a><a class="b-pill" href="/services/commercial-solar/">Commercial solar</a><a class="b-pill" href="/services/off-grid/">Off-grid systems</a><a class="b-pill" href="/services/battery-backup/">Battery backup</a><a class="b-pill" href="/services/solar-water-heaters/">Solar water heaters</a><a class="b-pill" href="/services/ev-chargers/">EV chargers</a><a class="b-pill" href="/services/solar-farms/">Solar farms</a>
+</div>
+</nav>
+</section>
+
+</Base>

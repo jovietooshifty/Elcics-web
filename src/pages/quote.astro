@@ -1,0 +1,140 @@
+---
+import '../styles/quote.css';
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Contact from '../components/Contact.astro';
+import { site } from '../data/site';
+import { needs } from '../lib/needs';
+
+const appliances = ['Air conditioner', 'Refrigerator', 'Freezer', 'Washing machine', 'Dryer', 'Electric stove', 'Microwave', 'Electric kettle', 'Water heater', 'Water pump', 'Pool pump', 'Ceiling fan', 'Standing fan', 'Lights', 'TV', 'Computer', 'Wi-Fi router', 'Security cameras', 'Electric gate', 'Iron', 'Dishwasher', 'EV charger'];
+const steps = [
+  ['We call you', 'To confirm what you need and book a site survey.'],
+  ['Site survey', 'We check your roof, wiring and where batteries can go.'],
+  ['Written quote', 'System size, named equipment and a price, in writing.'],
+];
+---
+<Base title="Get a quote | ELCICS Ltd." description="List your appliances, add a recent electricity bill if you have one, and ELCICS replies with a system sized for you.">
+
+<section style="background: #f1f5f3; padding: 20px 24px 72px;">
+  <Nav current="quote" />
+  <div class="b-wrap head">
+    <h1 class="b-h1">Tell us what you need to power.</h1>
+    <p>List your appliances and add a recent electricity bill if you have one. We use them to size your system, then reply with a written design and price.</p>
+  </div>
+</section>
+
+<section style="padding: 72px 24px 112px;">
+<div class="b-wrap layout">
+
+<div class="main">
+<form id="quote" novalidate>
+  <noscript><p class="alert">This form needs JavaScript. Please call us on {site.phone.label} or email {site.email}.</p></noscript>
+
+  <fieldset>
+    <legend>1. Your details</legend>
+    <div class="grid">
+      <label class="b-label wide">Name<input class="b-input" type="text" name="name" autocomplete="name" maxlength="100" required></label>
+      <label class="b-label">Phone or WhatsApp<input class="b-input" type="tel" name="phone" autocomplete="tel" maxlength="40" required></label>
+      <label class="b-label">Email<input class="b-input" type="email" name="email" autocomplete="email" maxlength="200" required></label>
+      <label class="b-label"><span>Location <span class="b-hint">Optional</span></span><input class="b-input" type="text" name="location" autocomplete="address-level2" maxlength="150" placeholder="e.g. Couva"></label>
+      <label class="b-label"><span>What you need <span class="b-hint">Optional</span></span><select class="b-input" name="need"><option value="">Choose one</option>{needs.map((n) => <option>{n}</option>)}</select></label>
+    </div>
+    <div class="trap" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+  </fieldset>
+
+  <fieldset>
+    <legend>2. Your appliances</legend>
+    <p class="note" id="rating-help">For each appliance, enter how many you have. The power rating is optional, and <strong>watts (W) is best</strong>. You'll find it on the label at the back or side of the appliance. If you only see amps or volts, enter that instead. Not sure? Leave it blank.</p>
+    <table class="loads" aria-describedby="rating-help">
+      <thead><tr><th scope="col">Appliance</th><th scope="col">Quantity</th><th scope="col">Power rating <span class="b-hint">Optional</span></th><th scope="col"><span class="sr">Remove</span></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="field-error" id="items-error" role="alert" hidden></p>
+    <div class="under"><button class="b-btn b-btn-sm b-outline" type="button" id="add">Add appliance</button><p id="total" class="total" aria-live="polite"></p></div>
+    <datalist id="appliance-names">{appliances.map((a) => <option value={a} />)}</datalist>
+  </fieldset>
+
+  <template id="row">
+    <tr>
+      <td class="c-name"><span class="cell-label" aria-hidden="true">Appliance</span><input class="b-input" type="text" data-f="name" list="appliance-names" maxlength="100" autocomplete="off"></td>
+      <td class="c-qty"><span class="cell-label" aria-hidden="true">Quantity</span><input class="b-input" type="text" inputmode="numeric" data-f="qty" maxlength="3" autocomplete="off"></td>
+      <td class="c-rate"><span class="cell-label" aria-hidden="true">Power rating <span class="b-hint">Optional</span></span>
+        <div class="rate">
+          <input class="b-input" type="text" inputmode="decimal" data-f="value" maxlength="10" autocomplete="off">
+          <select class="b-input" data-f="unit"><option value="watts">Watts</option><option value="amps">Amps</option><option value="volts">Volts</option></select>
+        </div>
+        <label class="second" hidden><span data-second></span><input class="b-input" type="text" inputmode="decimal" data-f="other" maxlength="10" autocomplete="off"></label>
+      </td>
+      <td class="c-del"><button type="button" class="del" data-del><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"></path></svg><span class="del-text">Remove</span></button></td>
+    </tr>
+  </template>
+
+  <fieldset>
+    <legend>3. Your electricity bill <span class="b-hint">Optional</span></legend>
+    <p class="note">Upload a recent bill, or type in the totals from it. Either one helps us size the system.</p>
+    <label class="drop" id="drop">
+      <input type="file" name="bill" id="bill" accept="image/jpeg,image/png,application/pdf" aria-describedby="bill-error">
+      <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1d5f2f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"></path><path d="m7 9 5-5 5 5"></path><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"></path></svg>
+      <span class="drop-name" id="bill-name">Choose a photo or PDF of your bill</span>
+      <span class="b-hint">JPG, PNG or PDF, up to 10 MB</span>
+    </label>
+    <button type="button" class="textlink" id="bill-clear" hidden>Remove this file</button>
+    <p class="field-error" id="bill-error" role="alert" hidden></p>
+    <div class="grid typed">
+      <label class="b-label">Total kilowatt hours (kWh)<input class="b-input" type="text" inputmode="decimal" name="bill_kwh" maxlength="14" autocomplete="off" placeholder="e.g. 1,200"></label>
+      <label class="b-label">Total price (TT$)<input class="b-input" type="text" inputmode="decimal" name="bill_amount" maxlength="14" autocomplete="off" placeholder="e.g. 450"></label>
+      <label class="b-label">This bill covers<select class="b-input" name="bill_months"><option value="">Not sure</option><option value="1">One month</option><option value="2">Two months</option></select></label>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend><label for="info">4. Additional information</label> <span class="b-hint">Optional</span></legend>
+    <p class="note" id="info-help">Tell us how long you run the big things, like a pool pump or ACs, and what has to stay on in an outage.</p>
+    <textarea class="b-input" id="info" name="info" rows="6" maxlength="5000" aria-describedby="info-help" placeholder="e.g. Pool pump runs 6 hours a day. Two bedroom ACs run from 8 pm to 6 am, living room AC about 3 hours in the evening. We want the fridge, lights and Wi-Fi to stay on in an outage."></textarea>
+  </fieldset>
+
+  <div>
+    <p class="alert" id="form-error" role="alert" tabindex="-1" hidden></p>
+    <div class="send">
+      <button class="b-btn b-green" type="submit" id="send">Send my quote request</button>
+      <span class="b-hint">{site.responseTime && `We reply within ${site.responseTime}. `}Read our <a href="/privacy/">privacy notice</a>.</span>
+    </div>
+  </div>
+</form>
+
+<div id="done" class="done" hidden>
+  <h2 tabindex="-1" id="done-title">We have your request.</h2>
+  <p>Thanks, <span id="done-name"></span>. We'll contact you on <strong id="done-phone"></strong> or at <strong id="done-email"></strong>.</p>
+  <p>Your reference is <strong id="done-ref" class="ref"></strong>. Quote it if you call us on <a href={site.phone.href}>{site.phone.label}</a>.</p>
+  <p class="send"><a class="b-btn b-green" href="/">Back to the home page</a><button type="button" class="b-btn b-outline" id="again">Send another request</button></p>
+</div>
+</div>
+
+<aside>
+  <div class="talk">
+    <h2>Rather talk to someone?</h2>
+    <p>Call the office and we'll take your details over the phone.</p>
+    {site.whatsapp && <Contact class="b-btn b-gold" />}
+    <a class:list={['b-btn', site.whatsapp ? 'b-ghostdark' : 'b-gold']} href={site.phone.href}>Call {site.phone.label}</a>
+  </div>
+  <dl class="facts">
+    <div><dt>Office</dt><dd>Riverview Park, Longdenville,<br>Chaguanas, Trinidad, W.I.<br><a href={site.map}>Open in Google Maps</a></dd></div>
+    <div><dt>Phone</dt><dd><a href={site.phone.href}>{site.phone.label}</a><br><a href={site.mobile.href}>{site.mobile.label}</a></dd></div>
+    <div><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+    {site.hours.length > 0 && <div><dt>Hours</dt><dd>{site.hours.map((h) => <>{h}<br /></>)}</dd></div>}
+  </dl>
+</aside>
+</div>
+</section>
+
+<section style="background: #f1f5f3; padding: 96px 24px;">
+  <div class="b-wrap">
+    <h2 class="next-title">What happens next</h2>
+    <ol class="next">{steps.map(([t, d], i) => <li><span class="n">{i + 1}</span><span class="t">{t}</span><span class="d">{d}</span></li>)}</ol>
+  </div>
+</section>
+
+<script>
+  import '../lib/quote-form';
+</script>
+</Base>

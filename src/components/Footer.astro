@@ -1,0 +1,23 @@
+---
+import { nav } from '../data/nav';
+import { site } from '../data/site';
+---
+<footer class="b-foot">
+  <div class="b-wrap">
+    <div class="b-foot-grid">
+      <div><p class="b-foot-name">ELCICS Ltd.</p><address>Riverview Park, Longdenville,<br>Chaguanas, Trinidad, W.I.</address></div>
+      <div><p class="b-foot-head">Explore</p><ul>{nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul></div>
+      <div><p class="b-foot-head">Contact</p><ul>
+        <li><a href={site.phone.href}>{site.phone.label}</a></li>
+        <li><a href={site.mobile.href}>{site.mobile.label}</a></li>
+        <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        <li><a href="/quote/">Get a quote</a></li>
+      </ul></div>
+      <div><p class="b-foot-head">Follow</p><ul>
+        <li><a href={site.facebook}>ELCICS on Facebook</a></li>
+        <li><a href={site.instagram}>ELCICS on Instagram</a></li>
+      </ul></div>
+    </div>
+    <p class="b-foot-legal">© ELCICS Ltd. · <a href="/privacy/">Privacy &amp; terms</a></p>
+  </div>
+</footer>

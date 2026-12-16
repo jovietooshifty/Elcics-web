@@ -1,0 +1,77 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Photo from '../components/Photo.astro';
+import Contact from '../components/Contact.astro';
+
+const cats = [
+{ id: 'inverters', title: 'Inverters', text: 'Grid-tied, hybrid and off-grid inverters.', items: [
+  { img: 'PROD-02', brand: 'Studer Innotec', name: 'Xtender XTM' },
+  { img: 'PROD-03', brand: 'Huawei', name: 'SUN2000 inverter' },
+  { img: 'PROD-04', brand: 'GoodWe', name: 'GoodWe inverter' },
+  { img: 'PROD-05', brand: 'Deye', name: '8 kW hybrid inverter' }
+] },
+{ id: 'batteries', title: 'Battery storage', text: 'Lithium battery systems for backup and off-grid use.', items: [
+  { img: 'PROD-06', brand: 'Huawei', name: 'LUNA2000 battery' },
+  { img: 'PROD-07', brand: 'GoodWe', name: 'GoodWe battery' },
+  { img: 'PROD-08', brand: 'Deye', name: 'Deye battery' },
+  { img: 'PROD-09', brand: 'Pytes', name: 'Pytes lithium battery' }
+] },
+{ id: 'water', title: 'Solar water heaters', text: 'Supplied and installed by ELCICS.', items: [
+  { img: 'PROD-10', brand: 'ELCICS', name: 'ELCICS solar water heater' }
+] },
+{ id: 'ev', title: 'EV chargers', text: 'Home and workplace charging.', items: [
+  { img: 'PROD-11', brand: 'GoodWe', name: 'HCA EV charger' }
+] }
+] as const;
+---
+<Base title="Products | ELCICS Ltd." description="Inverters, batteries, solar water heaters and EV chargers supplied and installed by ELCICS.">
+
+
+<section style="background: #f1f5f3; padding: 20px 24px 72px;">
+<Nav current="products" />
+<div style="max-width: 1240px; margin: 72px auto 0;">
+<p style="margin: 0 0 16px; font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: 0.02em; color: #1d5f2f;">Products</p>
+<h1 class="b-h1" style="margin: 0; max-width: 15em; font: 700 64px/66px 'Schibsted Grotesk', sans-serif; letter-spacing: -0.035em;">Equipment we supply and install.</h1>
+<p style="margin: 24px 0 0; font-size: 19px; line-height: 30px; color: #5f6176; max-width: 36em;">Inverters, batteries, water heaters and EV chargers from brands we're trained on. Ask about availability and we'll include it in your system design.</p>
+<nav aria-label="Product categories" style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 36px;">
+<a class="b-pill" href="#inverters">Inverters</a><a class="b-pill" href="#batteries">Battery storage</a><a class="b-pill" href="#panels">Panels &amp; mounting</a><a class="b-pill" href="#water">Solar water heaters</a><a class="b-pill" href="#ev">EV chargers</a>
+</nav>
+</div>
+</section>
+
+{cats.map((c) => (
+<section id={c.id} style="padding: 88px 24px 0;">
+<div style="max-width: 1240px; margin: 0 auto;">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 28px;">
+<div><h2 style="margin: 0; font: 700 36px/42px 'Schibsted Grotesk', sans-serif; letter-spacing: -0.03em;">{c.title}</h2><p style="margin: 8px 0 0; color: #5f6176; font-size: 16px;">{c.text}</p></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 20px;">
+{c.items.map((p) => (
+<article class="b-prod">
+<span style="display: flex; align-items: center; justify-content: center; aspect-ratio: 1 / 1; border-radius: 20px; background: #f7f7f7; overflow: hidden;"><Photo id={p.img} alt={p.name} style="display: block; width: 78%; height: 78%; object-fit: contain;" /></span>
+<span style="padding: 0 8px; font-size: 13px; line-height: 18px; font-weight: 600; color: #5f6176;">{p.brand}</span>
+<h3 style="margin: 0; padding: 0 8px; font: 700 20px/26px 'Schibsted Grotesk', sans-serif; letter-spacing: -0.015em;">{p.name}</h3>
+<a href="/quote/" style="margin: 4px 8px 0; font-weight: 600; font-size: 15px;">Enquire</a>
+</article>
+))}
+</div>
+</div>
+</section>
+))}
+
+<section id="panels" style="padding: 88px 24px 0;">
+<div style="max-width: 1240px; margin: 0 auto; background: #f7f7f7; border-radius: 28px; padding: 40px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between;">
+<div style="max-width: 40em;"><h2 style="margin: 0; font: 700 36px/42px 'Schibsted Grotesk', sans-serif; letter-spacing: -0.03em;">Panels &amp; mounting</h2><p style="margin: 8px 0 0; color: #5f6176; font-size: 16px;">Ask us about panel options and roof or ground mounting for your property.</p></div>
+<a class="b-btn b-outline" href="/quote/">Ask about panels</a>
+</div>
+</section>
+
+<section style="padding: 112px 24px;">
+<div style="max-width: 1240px; margin: 0 auto; background: #1d5f2f; border-radius: 36px; padding: 64px clamp(28px, 6vw, 80px); display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between; color: #ffffff;">
+<div><h2 style="margin: 0; max-width: 16em; font: 700 40px/46px 'Schibsted Grotesk', sans-serif; letter-spacing: -0.03em; color: #ffffff;">Not sure which inverter or battery fits?</h2><p style="margin: 12px 0 0; color: #dde7e0;">We match equipment to your loads during the survey.</p></div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px;"><a class="b-btn b-gold" href="/quote/">Get a quote</a><Contact class="b-btn b-ghostdark" /></div>
+</div>
+</section>
+
+</Base>

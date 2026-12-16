@@ -1,0 +1,20 @@
+---
+import { Image } from 'astro:assets';
+import { photos, type PhotoId } from '../data/photos';
+interface Props {
+  id: PhotoId;
+  alt: string;
+  style?: string;
+  class?: string;
+  /** Rendered width hint for the browser, e.g. "(min-width: 900px) 400px, 90vw" */
+  sizes?: string;
+  priority?: boolean;
+}
+const { id, alt, style, class: cls, sizes = '(min-width: 1288px) 1240px, 100vw', priority = false } = Astro.props;
+const src = photos[id];
+const widths = [240, 480, 800, 1200, 1600, 2000].filter((w) => w < src.width);
+const top = Math.min(src.width, 2000);
+if (!widths.includes(top)) widths.push(top);
+---
+<Image src={src} alt={alt} style={style} class={cls} widths={widths} sizes={sizes} width={top}
+  format="webp" quality={76} loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : 'auto'} decoding="async" />

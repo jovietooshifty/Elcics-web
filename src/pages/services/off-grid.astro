@@ -1,0 +1,85 @@
+---
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import Photo from '../../components/Photo.astro';
+import Contact from '../../components/Contact.astro';
+---
+<Base title="Off-grid systems | ELCICS Ltd." description="Solar, inverter and battery systems for properties with no grid connection.">
+
+
+<section style="background: #f1f5f3; padding: 20px 24px 96px;">
+<Nav current="services" />
+<div style="max-width: 1240px; margin: 64px auto 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 56px; align-items: center;">
+<div>
+<p style="margin: 0 0 20px; font-size: 15px; line-height: 20px; color: #5f6176;"><a href="/services/" style="font-weight: 600;">Services</a> / Off-grid systems</p>
+<h1 class="b-h1" style="margin: 0; font: 700 64px/66px 'Schibsted Grotesk', sans-serif; letter-spacing: -0.035em;">Power where the grid doesn't reach.</h1>
+<p style="margin: 24px 0 0; font-size: 19px; line-height: 30px; color: #5f6176;">A complete solar and battery system that runs your property with no T&amp;TEC connection, like our 25 kW residence in Cumuto and guest house in Matura.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px;"><a class="b-btn b-green" href="/quote/">Get an off-grid quote</a><Contact class="b-btn b-outline" /></div>
+</div>
+<figure style="margin: 0;">
+<Photo priority id="HOME-08" alt="25 kW Sol-Ark off-grid system at a residence in Cumuto" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 28px;" />
+<figcaption style="margin-top: 10px; font-size: 13px; line-height: 18px; color: #5f6176;">25 kW Sol-Ark off-grid residence, Cumuto</figcaption>
+</figure>
+</div>
+</section>
+
+<section style="padding: 112px 24px;">
+<div style="max-width: 1240px; margin: 0 auto;">
+<h2 style="margin: 0 0 40px; font: 700 40px/44px 'Schibsted Grotesk', sans-serif; letter-spacing: -0.03em;">Who it's for</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px;">
+<div style="background: #f7f7f7; border-radius: 28px; padding: 32px;"><h3 style="margin: 0 0 10px; font: 700 22px/28px 'Schibsted Grotesk', sans-serif; letter-spacing: -0.02em;">Remote homes</h3><p style="margin: 0; color: #5f6176; font-size: 16px; line-height: 26px;">Where running a grid connection is costly or impossible.</p></div>
+<div style="background: #f7f7f7; border-radius: 28px; padding: 32px;"><h3 style="margin: 0 0 10px; font: 700 22px/28px 'Schibsted Grotesk', sans-serif; letter-spacing: -0.02em;">Guest houses and cottages</h3><p style="margin: 0; color: #5f6176; font-size: 16px; line-height: 26px;">Quiet, reliable power with no generator running all night.</p></div>
+<div style="background: #f7f7f7; border-radius: 28px; padding: 32px;"><h3 style="margin: 0 0 10px; font: 700 22px/28px 'Schibsted Grotesk', sans-serif; letter-spacing: -0.02em;">Farms and remote equipment</h3><p style="margin: 0; color: #5f6176; font-size: 16px; line-height: 26px;">Pumps, lighting and buildings far from the nearest pole.</p></div>
+</div>
+</div>
+</section>
+
+<section style="background: #144221; color: #ffffff; padding: 112px 24px;">
+<div style="max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 56px; align-items: start;">
+<div>
+<h2 style="margin: 0; font: 700 40px/44px 'Schibsted Grotesk', sans-serif; letter-spacing: -0.03em; color: #ffffff;">What's in an off-grid system</h2>
+<p style="margin: 16px 0 0; color: #dde7e0;">Every part is sized together, so the system copes with your heaviest day and a run of cloudy ones.</p>
+</div>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column;">
+<li style="padding: 24px 0; border-top: 1px solid #6c9778;"><p style="margin: 0; font: 600 21px/28px 'Schibsted Grotesk', sans-serif; color: #ffffff;">Solar array</p><p style="margin: 6px 0 0; color: #dde7e0; font-size: 16px; line-height: 26px;">Large enough to run the property and recharge the batteries each day.</p></li>
+<li style="padding: 24px 0; border-top: 1px solid #6c9778;"><p style="margin: 0; font: 600 21px/28px 'Schibsted Grotesk', sans-serif; color: #ffffff;">Off-grid inverter-charger</p><p style="margin: 6px 0 0; color: #dde7e0; font-size: 16px; line-height: 26px;">From Sol-Ark or Studer, the brands behind our Cumuto and Matura systems.</p></li>
+<li style="padding: 24px 0; border-top: 1px solid #6c9778;"><p style="margin: 0; font: 600 21px/28px 'Schibsted Grotesk', sans-serif; color: #ffffff;">Lithium battery bank</p><p style="margin: 6px 0 0; color: #dde7e0; font-size: 16px; line-height: 26px;">Sized in kWh for the days of autonomy you need, like the 20 kWh bank in Matura.</p></li>
+<li style="padding: 24px 0; border-top: 1px solid #6c9778; border-bottom: 1px solid #6c9778;"><p style="margin: 0; font: 600 21px/28px 'Schibsted Grotesk', sans-serif; color: #ffffff;">Generator input (optional)</p><p style="margin: 6px 0 0; color: #dde7e0; font-size: 16px; line-height: 26px;">A backup charging source for long stretches of bad weather.</p></li>
+</ol>
+</div>
+</section>
+
+<section style="background: #f7f7f7; padding: 112px 24px;">
+<div style="max-width: 1240px; margin: 0 auto;">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 32px;"><h2 style="margin: 0; font: 700 40px/44px 'Schibsted Grotesk', sans-serif; letter-spacing: -0.03em;">Off-grid systems we've built</h2><a href="/projects/" style="font-weight: 600;">All projects</a></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 24px;">
+<a class="b-card" href="/projects/cumuto-off-grid/"><span style="display: block; border-radius: 28px; overflow: hidden;"><Photo id="HOME-08" alt="Off-grid residence in Cumuto" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover;" /></span><span style="display: flex; align-items: baseline; gap: 12px; margin-top: 16px;"><span style="font: 700 28px/32px 'Schibsted Grotesk', sans-serif; letter-spacing: -0.03em; color: #1d5f2f;">25 kW</span><span style="font-size: 15px; color: #5f6176;">Cumuto</span></span><span style="font: 600 18px/26px 'Schibsted Grotesk', sans-serif;">Off-grid residence on Sol-Ark</span></a>
+<a class="b-card" href="/projects/"><span style="display: block; border-radius: 28px; overflow: hidden;"><Photo id="HOME-04" alt="Off-grid guest house in Matura" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover;" /></span><span style="display: flex; align-items: baseline; gap: 12px; margin-top: 16px;"><span style="font: 700 28px/32px 'Schibsted Grotesk', sans-serif; letter-spacing: -0.03em; color: #1d5f2f;">8 kW</span><span style="font-size: 15px; color: #5f6176;">Matura</span></span><span style="font: 600 18px/26px 'Schibsted Grotesk', sans-serif;">Off-grid guest house</span></a>
+<a class="b-card" href="/projects/"><span style="display: block; border-radius: 28px; overflow: hidden;"><Photo id="HOME-05" alt="Inverter and lithium battery bank in Matura" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover;" /></span><span style="display: flex; align-items: baseline; gap: 12px; margin-top: 16px;"><span style="font: 700 28px/32px 'Schibsted Grotesk', sans-serif; letter-spacing: -0.03em; color: #1d5f2f;">20 kWh</span><span style="font-size: 15px; color: #5f6176;">Matura</span></span><span style="font: 600 18px/26px 'Schibsted Grotesk', sans-serif;">8 kW inverter with lithium storage</span></a>
+</div>
+</div>
+</section>
+
+<section style="padding: 112px 24px;">
+<div style="max-width: 860px; margin: 0 auto;">
+<h2 style="margin: 0 0 16px; font: 700 40px/44px 'Schibsted Grotesk', sans-serif; letter-spacing: -0.03em;">Off-grid questions</h2>
+<details class="b-faq" style="border-top: 1px solid #c8c9d3;"><summary>What happens after several cloudy days?<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1d5f2f" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></summary><p style="margin: 0 0 24px; color: #5f6176;">We size the battery bank for the days of autonomy you choose. A generator input can top it up if a long bad spell outlasts it.</p></details>
+<details class="b-faq" style="border-top: 1px solid #c8c9d3;"><summary>Can I run air conditioning off-grid?<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1d5f2f" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></summary><p style="margin: 0 0 24px; color: #5f6176;">Yes, with a larger array and battery bank. We'll show you the cost difference in your quote so you can decide.</p></details>
+<p style="margin: 24px 0 0;"><a href="/resources/" style="font-weight: 600;">More questions in Resources</a></p>
+</div>
+</section>
+
+<section style="padding: 0 24px 112px;">
+<div style="max-width: 1240px; margin: 0 auto; background: #1d5f2f; border-radius: 36px; padding: 64px clamp(28px, 6vw, 80px); display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between; color: #ffffff;">
+<div><h2 style="margin: 0; max-width: 16em; font: 700 40px/46px 'Schibsted Grotesk', sans-serif; letter-spacing: -0.03em; color: #ffffff;">Plan a system with no grid at all.</h2><p style="margin: 12px 0 0; color: #dde7e0;">Tell us where the property is and what needs to run.</p></div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px;"><a class="b-btn b-gold" href="/quote/">Get a quote</a><Contact class="b-btn b-ghostdark" /></div>
+</div>
+<nav aria-label="Other services" style="max-width: 1240px; margin: 64px auto 0;">
+<p style="margin: 0 0 16px; font-weight: 600;">Other services</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px;">
+<a class="b-pill" href="/services/residential-solar/">Residential solar</a><a class="b-pill" href="/services/commercial-solar/">Commercial solar</a><a class="b-pill" href="/services/battery-backup/">Battery backup</a><a class="b-pill" href="/services/solar-water-heaters/">Solar water heaters</a><a class="b-pill" href="/services/ev-chargers/">EV chargers</a><a class="b-pill" href="/services/solar-farms/">Solar farms</a><a class="b-pill" href="/services/inspection-maintenance/">Inspection &amp; maintenance</a>
+</div>
+</nav>
+</section>
+
+</Base>

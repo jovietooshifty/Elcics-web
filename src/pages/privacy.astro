@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import { site } from '../data/site';
+// NEEDS ELCICS: retention period, who details are shared with, and legal review. See docs/content-needed.md.
+---
+<Base title="Privacy and terms | ELCICS Ltd." description="What ELCICS collects when you request a quote, and how to ask about your details.">
+<section style="background: #f1f5f3; padding: 20px 24px 72px;">
+  <Nav />
+  <div class="b-wrap" style="margin-top: 72px;">
+    <h1 class="b-h1" style="margin: 0; font: 700 64px/66px 'Schibsted Grotesk', sans-serif; letter-spacing: -0.035em;">Privacy &amp; terms</h1>
+  </div>
+</section>
+<section style="padding: 72px 24px 112px;">
+  <div class="b-wrap" style="display: flex; flex-wrap: wrap; gap: 64px; align-items: flex-start;">
+    <nav class="b-toc" aria-label="On this page" style="flex: 1 1 220px; max-width: 280px;">
+      <p style="margin: 0 0 8px; font-weight: 600;">On this page</p>
+      <a href="#collect">Information we collect</a><a href="#use">How we use it</a><a href="#store">Where it is kept</a><a href="#rights">Your choices</a><a href="#terms">Quotes</a><a href="#contact">Contact</a>
+    </nav>
+    <article class="b-legal" style="flex: 999 1 560px; min-width: 0; max-width: 760px;">
+      <h2 id="collect">Information we collect</h2>
+      <p>When you request a quote we collect what you enter in the form: your name, phone or WhatsApp number, email, location, the service you need, your list of appliances and their power ratings, your electricity use or bill amount, any extra information you write, and any bill you upload.</p>
+      <p>An uploaded bill may show your account number and address. You can cover those before taking the photo, or type in the totals instead.</p>
+      <p>To stop spam we also keep a scrambled record of your internet address for up to two days.</p>
+      <h2 id="use">How we use it</h2>
+      <p>To prepare your quote and contact you about it.</p>
+      <h2 id="store">Where it is kept</h2>
+      <p>Quote requests and uploaded bills are stored with Cloudflare, the company that hosts this website. They are not public: ELCICS opens them through a password-protected page.</p>
+      <h2 id="rights">Your choices</h2>
+      <p>To see, correct or delete your details, email <a href={`mailto:${site.email}`}>{site.email}</a> or call <a href={site.phone.href}>{site.phone.label}</a>.</p>
+      <h2 id="terms">Quotes</h2>
+      <p>Any figure we give before a site survey is an estimate. A quote is confirmed in writing after the survey.</p>
+      <h2 id="contact">Contact</h2>
+      <p>ELCICS Ltd., Riverview Park, Longdenville, Chaguanas, Trinidad, W.I. · <a href={`mailto:${site.email}`}>{site.email}</a> · <a href={site.phone.href}>{site.phone.label}</a></p>
+    </article>
+  </div>
+</section>
+</Base>

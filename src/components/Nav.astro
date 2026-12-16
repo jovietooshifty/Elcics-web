@@ -1,0 +1,38 @@
+---
+import logo from '../../brand/logo/ELCICS-logo.svg?url';
+import { nav } from '../data/nav';
+import { site } from '../data/site';
+import Contact from './Contact.astro';
+interface Props { current?: string }
+const { current } = Astro.props;
+---
+<nav class="b-nav" aria-label="Main">
+  <a class="b-brandlink" href="/" aria-label="ELCICS home"><img src={logo} alt="" width="40" height="40"><span>ELCICS</span></a>
+  <ul class="b-navlinks">
+    {nav.map((n) => <li><a href={n.href} aria-current={n.key === current ? 'page' : undefined}>{n.label}</a></li>)}
+  </ul>
+  <a class="b-navphone" href={site.phone.href}>{site.phone.label}</a>
+  <a class="b-btn b-btn-sm b-green" href="/quote/" aria-current={current === 'quote' ? 'page' : undefined}>Get a quote</a>
+  <button class="b-btn b-btn-sm b-outline b-menu" type="button" aria-expanded="false" aria-controls="mobile-menu">Menu</button>
+</nav>
+<div id="mobile-menu" class="b-sheet" hidden>
+  <ul>
+    {nav.map((n) => <li><a class="b-mlink" href={n.href} aria-current={n.key === current ? 'page' : undefined}>{n.label}</a></li>)}
+  </ul>
+  <div class="b-sheet-actions"><a class="b-btn b-green" href="/quote/">Get a quote</a><Contact class="b-btn b-outline" /></div>
+</div>
+<script>
+  const button = document.querySelector<HTMLButtonElement>('.b-menu');
+  const sheet = document.getElementById('mobile-menu');
+  if (button && sheet) {
+    const set = (open: boolean) => {
+      sheet.hidden = !open;
+      button.setAttribute('aria-expanded', String(open));
+      button.textContent = open ? 'Close' : 'Menu';
+    };
+    button.addEventListener('click', () => set(Boolean(sheet.hidden)));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !sheet.hidden) { set(false); button.focus(); }
+    });
+  }
+</script>

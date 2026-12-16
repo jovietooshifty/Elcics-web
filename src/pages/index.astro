@@ -1,0 +1,123 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Photo from '../components/Photo.astro';
+import Contact from '../components/Contact.astro';
+import QuoteStart from '../components/QuoteStart.astro';
+
+const cases = [
+{ img: 'HOME-08', alt: 'Sol-Ark off-grid system at a Cumuto residence', size: '25 kW', loc: 'Cumuto', title: 'Off-grid residence on Sol-Ark', href: '/projects/cumuto-off-grid/' },
+{ img: 'HOME-10', alt: 'Solar farm in St. George’s, Grenada', size: '75 kW', loc: 'St. George’s, Grenada', title: 'Ground-mounted solar farm', href: '/projects/' },
+{ img: 'HOME-06', alt: 'Whole-home backup system in Valencia', size: '12 kW', loc: 'Valencia', title: 'Whole-home battery backup', href: '/projects/' },
+{ img: 'HOME-04', alt: 'Off-grid solar at a Matura guest house', size: '8 kW', loc: 'Matura', title: 'Off-grid guest house', href: '/projects/' },
+{ img: 'HOME-09', alt: 'Townhouse backup systems in Chaguanas', size: '3 kW', loc: 'Chaguanas', title: 'Townhouse backup systems', href: '/projects/' }
+] as const;
+const services = [
+{ href: '/services/residential-solar/', title: 'Residential solar', text: 'Rooftop systems sized to your bill' },
+{ href: '/services/commercial-solar/', title: 'Commercial solar', text: 'Arrays for businesses and guest houses' },
+{ href: '/services/off-grid/', title: 'Off-grid systems', text: 'Solar and storage with no grid connection' },
+{ href: '/services/battery-backup/', title: 'Battery backup', text: 'Whole-home or essential-load backup' },
+{ href: '/services/solar-water-heaters/', title: 'Solar water heaters', text: 'Hot water from the sun' },
+{ href: '/services/ev-chargers/', title: 'EV chargers', text: 'Home and workplace charging' },
+{ href: '/services/solar-farms/', title: 'Solar farms', text: 'Utility-scale ground arrays' },
+{ href: '/services/inspection-maintenance/', title: 'Inspection & maintenance', text: 'Checks by a certified PV inspector' }
+];
+---
+<Base title="ELCICS Ltd. | Solar and battery backup in Trinidad and Tobago" description="Solar PV and battery systems for homes and businesses across Trinidad, Tobago and Grenada, installed by NABCEP-certified technicians.">
+
+
+<section style="position: relative; min-height: min(760px, 100svh); display: flex; flex-direction: column; background: #144221; overflow: hidden;">
+<Photo priority id="HOME-07" alt="25 kW solar array installed by ELCICS in Cumuto" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;" />
+<div style="position: relative; padding: 20px 24px 0;">
+<Nav />
+</div>
+<div style="position: relative; margin-top: auto; padding: 0 24px 40px;">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px;">
+<div class="b-panel" style="max-width: 680px; border-radius: 28px; padding: 40px; color: #ffffff;">
+<p style="margin: 0 0 16px; font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: 0.02em; color: #f8bd26;">Solar &amp; battery backup since 2017</p>
+<h1 class="b-display" style="margin: 0; font: 700 64px/64px 'Schibsted Grotesk', sans-serif; letter-spacing: -0.035em; color: #ffffff;">Keep the lights on when the grid goes down.</h1>
+<p style="margin: 20px 0 0; font-size: 19px; line-height: 30px; color: #dde7e0;">Solar PV and battery systems for homes and businesses across Trinidad, Tobago and Grenada, installed by NABCEP-certified technicians.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px;"><a class="b-btn b-gold" href="/quote/">Get a quote</a><Contact class="b-btn b-ghostdark" /></div>
+</div>
+<p style="margin: 0; padding: 8px 14px; border-radius: 999px; background: rgba(20,66,33,0.86); color: #ffffff; font-size: 13px; line-height: 18px; font-weight: 500;">25 kW solar array, Cumuto</p>
+</div>
+</div>
+</section>
+
+<section aria-label="Credentials" style="padding: 40px 24px; border-bottom: 1px solid #dde7e0;">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 24px 56px; font-size: 15px; line-height: 22px; font-weight: 500; color: #5f6176;">
+<span style="display: flex; align-items: center; gap: 12px;"><Photo id="CERT-01" alt="" style="height: 44px; width: auto;" />NABCEP PV System Inspector</span>
+<span style="display: flex; align-items: center; gap: 12px;"><Photo id="CERT-02" alt="" style="height: 44px; width: auto;" />NABCEP PV Associate</span>
+<span>Studer Innotec trained, 2018</span>
+<span>Trinidad &amp; Tobago · Grenada</span>
+</div>
+</section>
+
+<section style="padding: 128px 24px 96px;">
+<p class="b-statement" style="max-width: 1040px; margin: 0 auto; font: 600 44px/56px 'Schibsted Grotesk', sans-serif; letter-spacing: -0.025em; color: #33343f; text-wrap: balance;">We size every system from your bill and your roof. Then we build it: <span style="color: #1d5f2f;">a 3 kW townhouse backup in Chaguanas</span>, <span style="color: #1d5f2f;">a 25 kW off-grid home in Cumuto</span>, <span style="color: #1d5f2f;">a 75 kW solar farm in Grenada</span>.</p>
+</section>
+
+<section style="padding: 0 0 128px;">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 24px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 32px;">
+<h2 style="margin: 0; font: 700 40px/44px 'Schibsted Grotesk', sans-serif; letter-spacing: -0.03em;">Recent installations</h2>
+<a href="/projects/" style="font-weight: 600; font-size: 16px; text-underline-offset: 4px;">All projects</a>
+</div>
+<div class="b-rail" style="display: flex; gap: 20px; overflow-x: auto; padding: 0 max(24px, calc((100% - 1240px) / 2 + 24px)) 8px; scroll-padding-inline: max(24px, calc((100% - 1240px) / 2 + 24px));">
+{cases.map((c) => (
+<a class="b-case" href={c.href} style="flex: 0 0 min(400px, 82vw); display: flex; flex-direction: column; text-decoration: none; color: #33343f;">
+<span style="display: block; border-radius: 28px; overflow: hidden; background: #dde7e0;"><Photo id={c.img} alt={c.alt} style="display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover;" /></span>
+<span style="display: flex; align-items: baseline; gap: 12px; margin-top: 20px;"><span style="font: 700 32px/36px 'Schibsted Grotesk', sans-serif; letter-spacing: -0.03em; color: #1d5f2f;">{c.size}</span><span style="font-size: 15px; line-height: 22px; color: #5f6176;">{c.loc}</span></span>
+<span style="margin-top: 4px; font: 600 19px/26px 'Schibsted Grotesk', sans-serif; letter-spacing: -0.01em;">{c.title}</span>
+</a>
+))}
+</div>
+</section>
+
+<section style="background: #f1f5f3; padding: 128px 24px;">
+<div style="max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 64px; align-items: center;">
+<div style="display: flex; flex-direction: column; gap: 20px;">
+<h2 style="margin: 0; font: 700 40px/44px 'Schibsted Grotesk', sans-serif; letter-spacing: -0.03em;">What we install</h2>
+<p style="margin: 0; color: #5f6176; max-width: 30em;">One team designs, supplies, installs and services every system, so there is one number to call.</p>
+<Photo id="SERV-02" alt="Residential rooftop solar system installed by ELCICS" style="display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 28px; margin-top: 12px;" />
+</div>
+<ul style="list-style: none; margin: 0; padding: 0; background: #ffffff; border-radius: 28px; overflow: hidden;">
+{services.map((s) => (
+<li style="border-top: 1px solid #dde7e0;"><a class="b-row" href={s.href} style="display: flex; align-items: center; gap: 16px; padding: 20px 28px; text-decoration: none; color: #33343f;"><span style="display: flex; flex-direction: column; flex: 1;"><span style="font: 600 19px/26px 'Schibsted Grotesk', sans-serif; letter-spacing: -0.01em;">{s.title}</span><span style="font-size: 15px; line-height: 22px; color: #5f6176;">{s.text}</span></span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#1d5f2f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 4.5 13 10l-5.5 5.5"></path></svg></a></li>
+))}
+</ul>
+</div>
+</section>
+
+<section aria-label="Track record" style="background: #144221; color: #ffffff; padding: 112px 24px;">
+<div style="max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 48px;">
+<div><p style="margin: 0; font: 700 72px/72px 'Schibsted Grotesk', sans-serif; letter-spacing: -0.04em; color: #f8bd26;">2017</p><p style="margin: 12px 0 0; color: #dde7e0;">Year ELCICS was founded in Chaguanas</p></div>
+<div><p style="margin: 0; font: 700 72px/72px 'Schibsted Grotesk', sans-serif; letter-spacing: -0.04em; color: #f8bd26;">75 kW</p><p style="margin: 12px 0 0; color: #dde7e0;">Solar farm built in St. George's, Grenada</p></div>
+</div>
+</section>
+
+<section style="background: #ffffff; padding: 128px 24px 112px;">
+<div style="max-width: 1240px; margin: 0 auto;">
+<p style="margin: 0 0 12px; font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: 0.02em; color: #1d5f2f;">How it works</p>
+<h2 style="margin: 0 0 56px; font: 700 40px/44px 'Schibsted Grotesk', sans-serif; letter-spacing: -0.03em;">From your electricity bill to a working system</h2>
+<ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 40px;">
+<li style="display: flex; flex-direction: column; gap: 10px;"><span style="width: 44px; height: 44px; border-radius: 999px; background: #dde7e0; color: #1d5f2f; display: flex; align-items: center; justify-content: center; font: 700 18px/1 'Schibsted Grotesk', sans-serif;">1</span><span style="font: 600 21px/28px 'Schibsted Grotesk', sans-serif; letter-spacing: -0.015em;">Send your bill</span><span style="font-size: 15px; line-height: 24px; color: #5f6176;">Share a recent T&amp;TEC bill and what you need to keep running in an outage.</span></li>
+<li style="display: flex; flex-direction: column; gap: 10px;"><span style="width: 44px; height: 44px; border-radius: 999px; background: #dde7e0; color: #1d5f2f; display: flex; align-items: center; justify-content: center; font: 700 18px/1 'Schibsted Grotesk', sans-serif;">2</span><span style="font: 600 21px/28px 'Schibsted Grotesk', sans-serif; letter-spacing: -0.015em;">Site survey</span><span style="font-size: 15px; line-height: 24px; color: #5f6176;">We inspect your roof, wiring and space for batteries.</span></li>
+<li style="display: flex; flex-direction: column; gap: 10px;"><span style="width: 44px; height: 44px; border-radius: 999px; background: #dde7e0; color: #1d5f2f; display: flex; align-items: center; justify-content: center; font: 700 18px/1 'Schibsted Grotesk', sans-serif;">3</span><span style="font: 600 21px/28px 'Schibsted Grotesk', sans-serif; letter-spacing: -0.015em;">Design and quote</span><span style="font-size: 15px; line-height: 24px; color: #5f6176;">A system sized in kW and kWh, with named equipment and a written price.</span></li>
+<li style="display: flex; flex-direction: column; gap: 10px;"><span style="width: 44px; height: 44px; border-radius: 999px; background: #dde7e0; color: #1d5f2f; display: flex; align-items: center; justify-content: center; font: 700 18px/1 'Schibsted Grotesk', sans-serif;">4</span><span style="font: 600 21px/28px 'Schibsted Grotesk', sans-serif; letter-spacing: -0.015em;">Install and support</span><span style="font-size: 15px; line-height: 24px; color: #5f6176;">Installation, commissioning, then inspection and maintenance.</span></li>
+</ol>
+</div>
+</section>
+
+<section id="quote" style="background: #f1f5f3; padding: 112px 24px 128px;">
+<div style="max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 56px; align-items: start;">
+<div>
+<p style="margin: 0 0 12px; font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: 0.02em; color: #1d5f2f;">Get a quote</p>
+<h2 style="margin: 0; font: 700 40px/46px 'Schibsted Grotesk', sans-serif; letter-spacing: -0.03em;">Tell us what you need to power. We reply with a sized system.</h2>
+<p style="margin: 20px 0 0; color: #5f6176;">Prefer to talk? Call (868) 682-1490 or 1 (868) 620-2188.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px;"><a class="b-btn b-outline" href="tel:+18686821490">Call us</a><a class="b-btn b-outline" href="mailto:info@elcicsltdtt.com">Email us</a></div>
+</div>
+<QuoteStart />
+</div>
+</section>
+
+</Base>

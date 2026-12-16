@@ -1,0 +1,30 @@
+{
+  "name": "elcics-web",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "elcics": "npm run build",
+    "db:local": "wrangler d1 migrations apply elcics-quotes --local",
+    "preview": "npm run build && npm run db:local && wrangler dev",
+    "types": "wrangler types worker/env.d.ts",
+    "check": "npm run types && astro check && tsc --noEmit -p worker/tsconfig.json",
+    "test": "node --test \"test/*.test.ts\""
+  },
+  "dependencies": {
+    "@fontsource/public-sans": "^5.3.1",
+    "@fontsource/schibsted-grotesk": "^5.3.1",
+    "astro": "^7.5.2",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^26.6.12",
+    "typescript": "^6.0.3",
+    "wrangler": "^4.175.0"
+  }
+}

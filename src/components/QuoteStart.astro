@@ -1,0 +1,27 @@
+---
+// Short start of the quote form on the home page. Details carry over to /quote/ in this browser
+// tab only (sessionStorage), never in the web address.
+---
+<form class="qs" action="/quote/" method="get" novalidate>
+  <label class="b-label">Name<input class="b-input" type="text" data-k="name" autocomplete="name" maxlength="100"></label>
+  <label class="b-label">Phone or WhatsApp<input class="b-input" type="tel" data-k="phone" autocomplete="tel" maxlength="40"></label>
+  <label class="b-label qs-wide">Email<input class="b-input" type="email" data-k="email" autocomplete="email" maxlength="200"></label>
+  <p class="b-hint qs-wide">Next you'll list your appliances and add a recent electricity bill if you have one.</p>
+  <button class="b-btn b-green" type="submit">Continue</button>
+</form>
+<style>
+  .qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:24px;background:#fff;border-radius:28px;box-shadow:0 24px 48px -24px rgba(20,66,33,0.28);padding:36px}
+  .qs-wide{grid-column:1/-1;margin:0}
+  .qs button{grid-column:1/-1;justify-self:start}
+  @media (max-width:520px){.qs{padding:24px}.qs button{justify-self:stretch}}
+</style>
+<script>
+  const form = document.querySelector<HTMLFormElement>('.qs');
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const start: Record<string, string> = {};
+    form.querySelectorAll<HTMLInputElement>('[data-k]').forEach((i) => { start[i.dataset.k!] = i.value.trim(); });
+    try { sessionStorage.setItem('elcics-quote-start', JSON.stringify(start)); } catch { /* storage off: they retype it */ }
+    location.href = '/quote/';
+  });
+</script>

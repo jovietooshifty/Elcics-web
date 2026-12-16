@@ -1,0 +1,9 @@
+---
+// "WhatsApp us" once site.whatsapp is filled in; "Call us" until then.
+import { site } from '../data/site';
+interface Props { class?: string }
+const { class: cls } = Astro.props;
+---
+{site.whatsapp
+  ? <a class={cls} href={`https://wa.me/${site.whatsapp}`}>WhatsApp us</a>
+  : <a class={cls} href={site.phone.href}>Call us</a>}

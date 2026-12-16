@@ -1,0 +1,274 @@
+// Behaviour of the quote form (src/pages/quote.astro).
+import { eachWatts, readNumber } from './loads';
+import { MAX_BILL_BYTES, MAX_ITEMS, parseQuote } from './quote';
+
+const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+const form = $<HTMLFormElement>('quote');
+const rows = $('rows');
+const template = $<HTMLTemplateElement>('row');
+const bill = $<HTMLInputElement>('bill');
+const send = $<HTMLButtonElement>('send');
+const formError = $('form-error');
+let id = crypto.randomUUID();
+let file: File | null = null;
+
+// ---- Appliance rows ----
+const START_ROWS = 3;
+const examples = [['e.g. Air conditioner', 'e.g. 2', '900'], ['e.g. Refrigerator', 'e.g. 1', '150'], ['e.g. Pool pump', 'e.g. 1', '1100']] as const;
+type Field = 'name' | 'qty' | 'value' | 'unit' | 'other';
+const f = (row: Element, k: Field) => row.querySelector(`[data-f="${k}"]`) as HTMLInputElement;
+
+function labelRows() {
+  [...rows.children].forEach((row, i) => {
+    const n = `row ${i + 1}`;
+    f(row, 'name').setAttribute('aria-label', `Appliance, ${n}`);
+    f(row, 'qty').setAttribute('aria-label', `Quantity, ${n}`);
+    f(row, 'value').setAttribute('aria-label', `Power rating, ${n}, optional`);
+    f(row, 'unit').setAttribute('aria-label', `Rating unit, ${n}`);
+    row.querySelector('[data-del]')!.setAttribute('aria-label', `Remove ${f(row, 'name').value.trim() || n}`);
+  });
+  $('add').hidden = rows.children.length >= MAX_ITEMS;
+}
+
+function setUnit(row: HTMLElement) {
+  const unit = f(row, 'unit').value;
+  const second = row.querySelector<HTMLElement>('.second')!;
+  second.hidden = unit === 'watts';
+  if (unit === 'watts') f(row, 'other').value = '';
+  second.querySelector('[data-second]')!.textContent = unit === 'amps' ? 'Volts, if shown' : 'Amps, if shown';
+  f(row, 'other').placeholder = unit === 'amps' ? 'e.g. 230' : 'e.g. 8';
+  f(row, 'value').placeholder = unit === 'watts' ? `e.g. ${row.dataset.eg ?? '100'}` : unit === 'amps' ? 'e.g. 8' : 'e.g. 230';
+}
+
+function addRow(): HTMLElement {
+  const row = (template.content.cloneNode(true) as DocumentFragment).firstElementChild as HTMLElement;
+  const eg = examples[rows.children.length];
+  if (eg) {
+    f(row, 'name').placeholder = eg[0];
+    f(row, 'qty').placeholder = eg[1];
+    row.dataset.eg = eg[2];
+  }
+  rows.append(row);
+  setUnit(row);
+  labelRows();
+  return row;
+}
+
+function readRow(row: Element) {
+  const unit = f(row, 'unit').value, value = f(row, 'value').value.trim(), other = f(row, 'other').value.trim();
+  const r = { name: f(row, 'name').value.trim(), qty: f(row, 'qty').value.trim(), watts: '', amps: '', volts: '' };
+  if (unit === 'watts') r.watts = value;
+  else if (unit === 'amps') { r.amps = value; r.volts = other; } else { r.volts = value; r.amps = other; }
+  return r;
+}
+
+function showTotal() {
+  const positive = (v: string) => { const n = readNumber(v); return n !== null && n > 0 ? n : null; };
+  let watts = 0, rated = 0, listed = 0;
+  for (const row of rows.children) {
+    const r = readRow(row);
+    if (!r.name) continue;
+    listed++;
+    const qty = positive(r.qty);
+    const each = eachWatts({ name: r.name, qty: 1, watts: positive(r.watts), amps: positive(r.amps), volts: positive(r.volts) });
+    if (each !== null && qty !== null) { watts += each * qty; rated++; }
+  }
+  const out = $('total');
+  out.textContent = '';
+  if (!rated) return;
+  const strong = document.createElement('strong');
+  strong.textContent = watts >= 1000
+    ? `${(watts / 1000).toLocaleString('en-US', { maximumFractionDigits: 2 })} kW`
+    : `${Math.round(watts).toLocaleString('en-US')} W`;
+  out.append('With everything on: ', strong);
+  if (rated < listed) out.append(` (${rated} of ${listed} rated)`);
+}
+
+$('add').addEventListener('click', () => f(addRow(), 'name').focus());
+rows.addEventListener('input', (e) => {
+  const t = e.target as HTMLElement;
+  const row = t.closest('tr')!;
+  if (t.dataset.f === 'unit') setUnit(row);
+  if (t.dataset.f === 'name') labelRows();
+  clear('items');
+  showTotal();
+});
+rows.addEventListener('click', (e) => {
+  const row = (e.target as HTMLElement).closest('[data-del]')?.closest('tr');
+  if (!row) return;
+  const next = row.nextElementSibling ?? row.previousElementSibling;
+  row.remove();
+  clear('items');
+  const focus = next ?? addRow();
+  labelRows();
+  showTotal();
+  f(focus, 'name').focus({ preventScroll: true });
+});
+
+// ---- Bill ----
+/** Large phone photos are shrunk before sending, so they upload on a weak signal. */
+async function shrink(original: File): Promise<File> {
+  if (!original.type.startsWith('image/') || original.size < 1_200_000) return original;
+  try {
+    const image = await createImageBitmap(original);
+    const scale = Math.min(1, 2200 / Math.max(image.width, image.height));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.round(image.width * scale);
+    canvas.height = Math.round(image.height * scale);
+    const ctx = canvas.getContext('2d')!;
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+    const blob = await new Promise<Blob | null>((done) => canvas.toBlob(done, 'image/jpeg', 0.85));
+    if (!blob || blob.size >= original.size) return original;
+    return new File([blob], `${original.name.replace(/\.\w+$/, '')}.jpg`, { type: 'image/jpeg' });
+  } catch {
+    return original;
+  }
+}
+
+let picking: Promise<void> = Promise.resolve();
+async function pick(chosen: File | undefined) {
+  clear('bill');
+  file = null;
+  bill.value = '';
+  if (chosen) {
+    if (!['image/jpeg', 'image/png', 'application/pdf'].includes(chosen.type)) fail('bill', 'Upload your bill as a JPG, PNG or PDF.');
+    else {
+      $('bill-name').textContent = 'Getting your file ready';
+      const ready = await shrink(chosen);
+      if (ready.size > MAX_BILL_BYTES) fail('bill', 'That file is over 10 MB. Choose a smaller one or type in the totals.');
+      else file = ready;
+    }
+  }
+  $('bill-name').textContent = file ? file.name : 'Choose a photo or PDF of your bill';
+  $('drop').classList.toggle('has', file !== null);
+  $('bill-clear').hidden = file === null;
+}
+bill.addEventListener('change', () => { picking = pick(bill.files?.[0]); });
+$('bill-clear').addEventListener('click', () => { picking = pick(undefined); bill.focus(); });
+const drop = $('drop');
+for (const type of ['dragenter', 'dragover']) drop.addEventListener(type, (e) => { e.preventDefault(); drop.classList.add('over'); });
+for (const type of ['dragleave', 'drop']) drop.addEventListener(type, () => drop.classList.remove('over'));
+drop.addEventListener('drop', (e) => { e.preventDefault(); picking = pick(e.dataTransfer?.files[0]); });
+
+// ---- Errors ----
+const ORDER = ['name', 'phone', 'email', 'items', 'bill', 'bill_kwh', 'bill_amount'];
+const input = (k: string) => form.elements.namedItem(k) as HTMLInputElement | null;
+const hasOwnLine = (k: string) => k === 'items' || k === 'bill';
+
+function clear(k: string) {
+  if (hasOwnLine(k)) {
+    $(`${k}-error`).hidden = true;
+    if (k === 'items') {
+      for (const el of rows.querySelectorAll('[aria-invalid]')) { el.removeAttribute('aria-invalid'); el.removeAttribute('aria-describedby'); }
+    }
+    return;
+  }
+  document.getElementById(`${k}-error`)?.remove();
+  input(k)?.removeAttribute('aria-invalid');
+  input(k)?.removeAttribute('aria-describedby');
+}
+function fail(k: string, message: string) {
+  if (hasOwnLine(k)) {
+    $(`${k}-error`).textContent = message;
+    $(`${k}-error`).hidden = false;
+    return;
+  }
+  const el = input(k);
+  if (!el) return;
+  const p = document.createElement('span');
+  p.className = 'field-error';
+  p.id = `${k}-error`;
+  p.textContent = message;
+  el.setAttribute('aria-invalid', 'true');
+  el.setAttribute('aria-describedby', p.id);
+  el.after(p);
+}
+function showErrors(errors: Record<string, string>, badRow = 0) {
+  ORDER.forEach(clear);
+  for (const [k, message] of Object.entries(errors)) fail(k, message);
+  const first = ORDER.find((k) => errors[k]);
+  if (first === 'items') {
+    const row = rows.children[badRow] ?? rows.children[0]!;
+    const cell = f(row, !readRow(row).name ? 'name' : errors.items!.startsWith('Enter how many') ? 'qty' : 'value');
+    cell.setAttribute('aria-invalid', 'true');
+    cell.setAttribute('aria-describedby', 'items-error');
+    cell.focus();
+  } else if (first) input(first)?.focus();
+}
+form.addEventListener('input', (e) => {
+  const { name } = e.target as HTMLInputElement;
+  if (ORDER.includes(name) && !hasOwnLine(name)) clear(name);
+});
+
+// ---- Start ----
+for (let i = 0; i < START_ROWS; i++) addRow();
+try {
+  // Details typed on the home page.
+  const start = JSON.parse(sessionStorage.getItem('elcics-quote-start') ?? '{}') as Record<string, unknown>;
+  sessionStorage.removeItem('elcics-quote-start');
+  for (const k of ['name', 'phone', 'email']) {
+    const v = start[k];
+    if (typeof v === 'string' && !input(k)!.value) input(k)!.value = v;
+  }
+} catch { /* nothing carried over */ }
+
+// ---- Send ----
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if (send.disabled) return;
+  formError.hidden = true;
+  send.disabled = true;
+  await picking;
+  const data = new FormData(form);
+  data.delete('bill');
+  if (file) data.set('bill', file);
+  data.set('id', id);
+  data.set('items', JSON.stringify([...rows.children].map(readRow)));
+  const { quote, errors, row } = parseQuote(data);
+  if (Object.keys(errors).length) {
+    send.disabled = false;
+    showErrors(errors, row);
+    return;
+  }
+
+  send.textContent = 'Sending';
+  let problem = 'We could not reach our server. Nothing you typed is lost: check your connection and press Send again.';
+  try {
+    const res = await fetch('/api/quote', { method: 'POST', body: data });
+    const reply = (await res.json()) as { ok?: boolean; ref?: string; error?: string; errors?: Record<string, string> };
+    if (res.ok && reply.ok && reply.ref) {
+      $('done-name').textContent = quote.name;
+      $('done-phone').textContent = quote.phone;
+      $('done-email').textContent = quote.email;
+      $('done-ref').textContent = reply.ref;
+      form.hidden = true;
+      $('done').hidden = false;
+      $('done').scrollIntoView({ block: 'center' });
+      $('done-title').focus({ preventScroll: true });
+      return;
+    }
+    if (reply.errors) { problem = ''; showErrors(reply.errors); } else if (reply.error) problem = reply.error;
+  } catch { /* the message above covers it */ } finally {
+    send.disabled = false;
+    send.textContent = 'Send my quote request';
+  }
+  if (problem) {
+    formError.textContent = problem;
+    formError.hidden = false;
+    formError.focus();
+  }
+});
+
+$('again').addEventListener('click', () => {
+  form.reset();
+  rows.textContent = '';
+  for (let i = 0; i < START_ROWS; i++) addRow();
+  id = crypto.randomUUID();
+  picking = pick(undefined);
+  showTotal();
+  $('done').hidden = true;
+  form.hidden = false;
+  input('name')!.focus();
+});

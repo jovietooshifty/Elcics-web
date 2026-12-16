@@ -1,8 +1,44 @@
 # Elcics web
 
-Working repository for the **ELCICS Ltd.** website redesign (current site: <https://www.elcicsltdtt.com/>).
+Website for **ELCICS Ltd.** (current site: <https://www.elcicsltdtt.com/>): the public pages, the quote request form, and a private page where ELCICS reads the requests.
 
-## What's here
+## Run it
+
+Needs Node 22.23 or newer.
+
+```
+npm install
+npm run preview     # builds the site and runs everything at http://localhost:8787
+npm test            # load calculations and form rules
+npm run check       # types
+```
+
+To use `/admin` locally, put `ADMIN_PASSWORD=something-at-least-12-long` in a file named `.dev.vars`. It is ignored by git.
+
+On Windows, a very long folder path stops the local database from opening. Clone to a short path such as `C:\sites\elcics-web`.
+
+## How it fits together
+
+| Part | Where |
+| --- | --- |
+| Pages (Astro) | `src/pages`, with shared parts in `src/components` and `src/layouts` |
+| Phone numbers, hours, WhatsApp, social links | `src/data/site.ts` |
+| Quote form | `src/pages/quote.astro`, `src/lib/quote-form.ts` |
+| Form rules and load maths, used by both the form and the server | `src/lib/quote.ts`, `src/lib/loads.ts` |
+| Server: receives requests, shows `/admin` | `worker/` |
+| Database layout | `migrations/` |
+| Text still needed from ELCICS | `docs/content-needed.md` |
+
+One Cloudflare Worker, `elcics-web`, serves all of it. Requests are kept in a D1 database and uploaded bills in a private KV store. This repository is public: never commit customer details or passwords.
+
+## Deploy
+
+Cloudflare builds and deploys `main` on every push (`npm run elcics`, then `npx wrangler deploy`). If a change adds a file to `migrations/`, run `npx wrangler d1 migrations apply elcics-quotes --remote` first.
+
+The admin password is the Worker secret `ADMIN_PASSWORD`, at least 12 characters. Changing it signs everyone out.
+
+## Source material
+
 
 | Folder | Contents |
 | --- | --- |

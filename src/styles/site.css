@@ -1,0 +1,133 @@
+/* ELCICS "Daylight" styles (design direction B). Shared by every public page. */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:#33343f;font:400 17px/28px 'Public Sans',system-ui,sans-serif}
+img{height:auto;max-width:100%}
+[hidden]{display:none !important}
+a{color:#1d5f2f}
+a,button,summary,label,select{touch-action:manipulation}
+section[id]{scroll-margin-top:24px}
+
+/* Buttons */
+.b-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:14px 28px;border-radius:999px;border:1.5px solid transparent;font:600 16px/24px 'Public Sans',system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:background-color 150ms ease,color 150ms ease,transform 160ms cubic-bezier(0.23,1,0.32,1)}
+.b-btn-sm{min-height:44px;padding:10px 20px;font-size:15px;white-space:nowrap}
+.b-btn,.b-chip,.b-pill,.b-mlink,.b-navlinks a,summary{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.b-btn:active{transform:scale(0.97)}
+.b-btn:focus-visible{outline:3px solid #1d5f2f;outline-offset:3px}
+.b-btn[disabled]{opacity:.6;cursor:progress}
+.b-gold{background:#f8bd26;color:#33343f}
+.b-gold:focus-visible,.b-ghostdark:focus-visible{outline-color:#f8bd26}
+.b-ghostdark{background:transparent;color:#fff;border-color:rgba(255,255,255,0.7)}
+.b-green{background:#1d5f2f;color:#fff}
+.b-outline{background:#fff;color:#1d5f2f;border-color:#1d5f2f}
+
+/* Navigation */
+.b-nav{max-width:1240px;margin:0 auto;border-radius:999px;padding:8px 8px 8px 16px;display:flex;align-items:center;gap:24px;background:rgba(255,255,255,0.78);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);box-shadow:0 1px 0 rgba(255,255,255,0.5) inset,0 12px 32px -12px rgba(20,66,33,0.28)}
+.b-brandlink{display:flex;align-items:center;gap:10px;text-decoration:none;color:#1d5f2f;font:700 18px/1 'Schibsted Grotesk',sans-serif;letter-spacing:-0.01em}
+.b-brandlink img{width:40px;height:40px}
+.b-navlinks{display:flex;gap:28px;list-style:none;margin:0 0 0 auto;padding:0;font-weight:500;font-size:15px}
+.b-navlinks a{color:#33343f;text-decoration:none}
+.b-navlinks a[aria-current=page]{color:#1d5f2f;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.b-navphone{margin-left:auto;font-weight:600;font-size:15px;color:#1d5f2f;text-decoration:none;white-space:nowrap}
+.b-menu{display:none}
+.b-sheet{max-width:1240px;margin:12px auto 0;background:#fff;border-radius:28px;padding:8px 24px 24px;box-shadow:0 24px 48px -24px rgba(20,66,33,0.35);transform-origin:top right;animation:b-sheet-in 200ms cubic-bezier(0.23,1,0.32,1)}
+.b-sheet ul{list-style:none;margin:0;padding:0}
+.b-sheet-actions{display:flex;flex-direction:column;gap:12px;margin-top:20px}
+@keyframes b-sheet-in{from{opacity:0;transform:translateY(-6px) scale(0.98)}}
+@keyframes b-fade-in{from{opacity:0}}
+.b-mlink{display:flex;align-items:center;min-height:56px;border-bottom:1px solid #dde7e0;font:600 20px/28px 'Schibsted Grotesk',sans-serif;letter-spacing:-0.01em;color:#33343f;text-decoration:none}
+.b-mlink[aria-current=page]{color:#1d5f2f}
+.b-mlink:active{background:#f1f5f3}
+.b-mlink:focus-visible{outline:3px solid #1d5f2f;outline-offset:2px;border-radius:8px}
+
+/* Home */
+.b-panel{background:rgba(20,66,33,0.86);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%)}
+.b-rail{scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.b-rail::-webkit-scrollbar{display:none}
+.b-rail>*{scroll-snap-align:start}
+.b-case img,.b-card img{transition:transform 600ms cubic-bezier(0.23,1,0.32,1)}
+.b-case:focus-visible{outline:3px solid #1d5f2f;outline-offset:4px}
+.b-row{transition:background-color 150ms ease}
+.b-row:focus-visible{outline:3px solid #1d5f2f;outline-offset:-3px}
+
+/* Cards, chips, pills */
+.b-card{display:flex;flex-direction:column;text-decoration:none;color:#33343f}
+.b-card:focus-visible{outline:3px solid #1d5f2f;outline-offset:4px;border-radius:28px}
+.b-pill,.b-chip{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:999px;border:1.5px solid #c8c9d3;background:#fff;color:#33343f;font:600 15px/20px 'Public Sans',system-ui,sans-serif;text-decoration:none;transition:background-color 150ms ease,border-color 150ms ease,color 150ms ease}
+.b-chip{cursor:pointer}
+.b-chip[aria-pressed=true]{background:#1d5f2f;border-color:#1d5f2f;color:#fff}
+.b-pill:focus-visible,.b-chip:focus-visible{outline:3px solid #1d5f2f;outline-offset:3px}
+.b-brand{display:flex;flex-direction:column;justify-content:center;gap:4px;min-height:112px;padding:20px 24px;border-radius:24px;background:#fff;color:#33343f}
+.b-prod{display:flex;flex-direction:column;gap:12px;padding:16px 16px 24px;border-radius:28px;background:#fff;box-shadow:inset 0 0 0 1px #dde7e0;transition:box-shadow 150ms ease}
+.b-prod a:focus-visible{outline:3px solid #1d5f2f;outline-offset:3px}
+
+/* FAQ */
+.b-faq:last-of-type{border-bottom:1px solid #c8c9d3}
+.b-faq summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:24px 0;cursor:pointer;list-style:none;font:600 20px/28px 'Schibsted Grotesk',sans-serif;letter-spacing:-0.01em}
+.b-faq summary::-webkit-details-marker{display:none}
+.b-faq summary svg{flex:none;transition:transform 200ms cubic-bezier(0.23,1,0.32,1)}
+.b-faq[open] summary svg{transform:rotate(45deg)}
+.b-faq summary:focus-visible{outline:3px solid #1d5f2f;outline-offset:4px;border-radius:8px}
+
+/* Privacy */
+.b-toc a{display:block;padding:11px 0;color:#33343f;text-decoration:none;font-size:15px;line-height:22px}
+.b-legal h2{margin:48px 0 12px;font:700 28px/34px 'Schibsted Grotesk',sans-serif;letter-spacing:-0.02em}
+.b-legal h2:first-child{margin-top:0}
+.b-legal p,.b-legal li{color:#5f6176}
+
+/* Form fields */
+.b-input{width:100%;min-height:52px;padding:14px 18px;border:1px solid #5f6176;border-radius:14px;background:#fff;color:#33343f;font:400 17px/24px 'Public Sans',system-ui,sans-serif}
+.b-input::placeholder{color:#6b6d80;font-style:italic;opacity:1}
+.b-input:focus{outline:3px solid #1d5f2f;outline-offset:1px}
+.b-input[aria-invalid=true]{border-color:#b3261e;box-shadow:inset 0 0 0 1px #b3261e}
+.b-label{display:flex;flex-direction:column;gap:8px;font:600 15px/20px 'Public Sans',system-ui,sans-serif;color:#33343f}
+.b-hint{font-weight:400;font-size:14px;line-height:20px;color:#5f6176}
+
+/* Footer */
+.b-wrap{max-width:1240px;margin:0 auto}
+.b-foot{background:#144221;color:#fff;padding:72px 24px 32px}
+.b-foot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:40px}
+.b-foot-name{margin:0;font:700 22px/28px 'Schibsted Grotesk',sans-serif;letter-spacing:-0.02em}
+.b-foot address{margin:12px 0 0;font-style:normal;color:#dde7e0;font-size:15px;line-height:24px}
+.b-foot-head{margin:0 0 12px;color:#f8bd26;font-weight:600;font-size:14px}
+.b-foot ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:15px}
+.b-foot a{color:#fff;text-decoration:none}
+.b-foot a:focus-visible{outline:3px solid #f8bd26;outline-offset:3px}
+.b-foot-legal{margin:56px 0 0;padding-top:24px;border-top:1px solid #6c9778;color:#dde7e0;font-size:13px}
+
+@media (hover:hover) and (pointer:fine){
+a:hover{color:#144221}
+.b-gold:hover{background:#fff;color:#33343f}
+.b-ghostdark:hover{background:rgba(255,255,255,0.14);color:#fff}
+.b-green:hover{background:#144221;color:#fff}
+.b-outline:hover{background:#dde7e0;color:#144221}
+.b-navlinks a:hover{color:#1d5f2f}
+.b-foot a:hover{color:#fff;text-decoration:underline}
+.b-case:hover img,a.b-card:hover img{transform:scale(1.03)}
+.b-row:hover{background:#f1f5f3}
+.b-pill:hover{border-color:#1d5f2f;color:#1d5f2f}
+.b-chip:hover{border-color:#1d5f2f}
+.b-prod:hover{box-shadow:inset 0 0 0 2px #1d5f2f}
+.b-toc a:hover{color:#1d5f2f;text-decoration:underline}
+}
+@media (min-width:861px){.b-sheet{display:none}}
+@media (max-width:860px){
+.b-navlinks{display:none}
+.b-menu{display:inline-flex}
+.b-h1,.b-display{font-size:44px !important;line-height:48px !important}
+.b-statement{font-size:28px !important;line-height:38px !important}
+}
+@media (max-width:520px){
+.b-nav{gap:12px;padding-left:12px}
+.b-brandlink span{display:none}
+.b-nav>.b-green{display:none}
+.b-panel{padding:28px !important}
+.b-h1,.b-display{font-size:38px !important;line-height:42px !important}
+}
+@media (prefers-reduced-transparency:reduce){.b-nav{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}.b-panel{background:#144221;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media (prefers-reduced-motion:reduce){
+.b-sheet{animation-name:b-fade-in}
+.b-btn,.b-chip,.b-pill,.b-prod,.b-row,.b-case img,.b-card img,.b-faq summary svg{transition:none}
+.b-btn:active{transform:none}
+.b-case:hover img,a.b-card:hover img{transform:none}
+}

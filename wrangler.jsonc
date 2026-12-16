@@ -1,0 +1,26 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "elcics-web",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-16",
+  "workers_dev": true,
+  "preview_urls": true,
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*", "/admin", "/admin/*"]
+  },
+  // Quote requests
+  "d1_databases": [
+    { "binding": "DB", "database_name": "elcics-quotes", "migrations_dir": "migrations" }
+  ],
+  // Uploaded electricity bills (private, only served through /admin)
+  "kv_namespaces": [
+    { "binding": "BILLS" }
+  ],
+  // Daily tidy-up of spam records and expired sign-ins (4 am in Trinidad)
+  "triggers": { "crons": ["0 8 * * *"] },
+  // Secret, set separately and never stored here: ADMIN_PASSWORD
+  "observability": { "enabled": true, "traces": { "enabled": true } }
+}

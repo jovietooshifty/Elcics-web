@@ -1,0 +1,64 @@
+---
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import Photo from '../../components/Photo.astro';
+import Contact from '../../components/Contact.astro';
+
+const services = [
+{ href: '/services/residential-solar/', img: 'SERV-02', alt: 'Residential rooftop solar by ELCICS', fit: 'cover', title: 'Residential solar', text: 'Grid-tied and hybrid rooftop systems sized to your bill.' },
+{ href: '/services/commercial-solar/', img: 'HOME-04', alt: 'Solar system at a Matura guest house', fit: 'cover', title: 'Commercial solar', text: 'Larger arrays for offices, farms and guest houses.' },
+{ href: '/services/off-grid/', img: 'HOME-08', alt: 'Off-grid system in Cumuto', fit: 'cover', title: 'Off-grid systems', text: 'Solar, inverter and storage with no grid connection.' },
+{ href: '/services/battery-backup/', img: 'HOME-06', alt: 'Whole-home backup system in Valencia', fit: 'cover', title: 'Battery backup', text: 'Whole-home or essential-load backup that switches over automatically.' },
+{ href: '/services/solar-water-heaters/', img: 'SERV-03', alt: 'Solar water heater installed by ELCICS', fit: 'cover', title: 'Solar water heaters', text: 'Hot water from the sun, supplied and plumbed in.' },
+{ href: '/services/ev-chargers/', img: 'PROD-11', alt: 'GoodWe EV charger', fit: 'contain', title: 'EV chargers', text: 'Home and workplace charging, wired for your panel.' },
+{ href: '/services/solar-farms/', img: 'HOME-10', alt: 'Solar farm in Grenada', fit: 'cover', title: 'Solar farms', text: 'Ground-mounted arrays, like our 75 kW farm in Grenada.' },
+{ href: '/services/inspection-maintenance/', img: 'SERV-05', alt: 'ELCICS technicians on a rooftop installation', fit: 'cover', title: 'Inspection & maintenance', text: 'System checks by a NABCEP-certified PV System Inspector.' }
+] as const;
+---
+<Base title="Services | ELCICS Ltd." description="Solar, battery backup, off-grid systems, solar water heaters, EV chargers and inspection from one team in Chaguanas.">
+
+
+<section style="background: #f1f5f3; padding: 20px 24px 80px;">
+<Nav current="services" />
+<div style="max-width: 1240px; margin: 72px auto 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 40px; align-items: end;">
+<div>
+<p style="margin: 0 0 16px; font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: 0.02em; color: #1d5f2f;">Services</p>
+<h1 class="b-h1" style="margin: 0; font: 700 64px/66px 'Schibsted Grotesk', sans-serif; letter-spacing: -0.035em;">Design, supply, install, service.</h1>
+</div>
+<p style="margin: 0; font-size: 19px; line-height: 30px; color: #5f6176; max-width: 30em;">One team handles your system from the first roof survey to maintenance years later, for homes, businesses and sites with no grid at all.</p>
+</div>
+</section>
+
+<section style="padding: 96px 24px;">
+<div style="max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 48px 24px;">
+{services.map((s) => (
+<a class="b-card" href={s.href}>
+<span style="display: block; border-radius: 28px; overflow: hidden; background: #f7f7f7;"><Photo id={s.img} alt={s.alt} style={`display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: ${s.fit};`} /></span>
+<span style="margin-top: 18px; font: 700 22px/28px 'Schibsted Grotesk', sans-serif; letter-spacing: -0.02em;">{s.title}</span>
+<span style="margin-top: 6px; font-size: 15px; line-height: 24px; color: #5f6176;">{s.text}</span>
+<span style="margin-top: 12px; font-weight: 600; font-size: 15px; color: #1d5f2f;">Learn more</span>
+</a>
+))}
+</div>
+</section>
+
+<section style="background: #f7f7f7; padding: 112px 24px;">
+<div style="max-width: 1240px; margin: 0 auto;">
+<h2 style="margin: 0; font: 700 40px/44px 'Schibsted Grotesk', sans-serif; letter-spacing: -0.03em;">Grid-tied, hybrid or off-grid?</h2>
+<p style="margin: 12px 0 40px; color: #5f6176; max-width: 40em;">The main choice in any solar system is how it works with the T&amp;TEC grid. We'll recommend one after the survey.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px;">
+<div style="background: #ffffff; border-radius: 28px; padding: 32px; display: flex; flex-direction: column; gap: 12px;"><h3 style="margin: 0; font: 700 24px/30px 'Schibsted Grotesk', sans-serif; letter-spacing: -0.02em;">Grid-tied</h3><p style="margin: 0; color: #5f6176; font-size: 16px; line-height: 26px;">Panels and an inverter, no batteries. Lowers your bill, but switches off during an outage for safety.</p><p style="margin: auto 0 0; font-size: 15px; font-weight: 600; color: #1d5f2f;">Best for: lower bills</p></div>
+<div style="background: #ffffff; border-radius: 28px; padding: 32px; display: flex; flex-direction: column; gap: 12px; box-shadow: inset 0 0 0 2px #1d5f2f;"><h3 style="margin: 0; font: 700 24px/30px 'Schibsted Grotesk', sans-serif; letter-spacing: -0.02em;">Hybrid</h3><p style="margin: 0; color: #5f6176; font-size: 16px; line-height: 26px;">Panels, a hybrid inverter and batteries. Lowers your bill and keeps chosen circuits running when the grid goes down.</p><p style="margin: auto 0 0; font-size: 15px; font-weight: 600; color: #1d5f2f;">Best for: savings and backup</p></div>
+<div style="background: #ffffff; border-radius: 28px; padding: 32px; display: flex; flex-direction: column; gap: 12px;"><h3 style="margin: 0; font: 700 24px/30px 'Schibsted Grotesk', sans-serif; letter-spacing: -0.02em;">Off-grid</h3><p style="margin: 0; color: #5f6176; font-size: 16px; line-height: 26px;">A complete system with enough storage to run without the grid, like our 25 kW residence in Cumuto.</p><p style="margin: auto 0 0; font-size: 15px; font-weight: 600; color: #1d5f2f;">Best for: remote sites</p></div>
+</div>
+</div>
+</section>
+
+<section style="padding: 112px 24px;">
+<div style="max-width: 1240px; margin: 0 auto; background: #1d5f2f; border-radius: 36px; padding: 64px clamp(28px, 6vw, 80px); display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between; color: #ffffff;">
+<div><h2 style="margin: 0; max-width: 16em; font: 700 40px/46px 'Schibsted Grotesk', sans-serif; letter-spacing: -0.03em; color: #ffffff;">Not sure which service you need?</h2><p style="margin: 12px 0 0; color: #dde7e0;">Send us your bill and we'll tell you.</p></div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px;"><a class="b-btn b-gold" href="/quote/">Get a quote</a><Contact class="b-btn b-ghostdark" /></div>
+</div>
+</section>
+
+</Base>

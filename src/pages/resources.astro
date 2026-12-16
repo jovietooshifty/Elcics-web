@@ -1,0 +1,89 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Contact from '../components/Contact.astro';
+
+const faqs = [
+{ q: 'Will a grid-tied system work during an outage?', a: 'No. A grid-tied system without batteries shuts down when the grid fails, to protect line workers. For power during outages you need a hybrid system with batteries.' },
+{ q: 'How big a system do I need?', a: 'We size it from your monthly bill and what you want to keep running. Send a recent bill and we will suggest a size in kW and kWh.' },
+{ q: 'What brands do you install?', a: 'Inverters from Sol-Ark, Studer, Huawei, GoodWe and Deye, and lithium batteries from Pytes, Huawei, GoodWe and Deye.' },
+{ q: 'Are your installers certified?', a: 'Yes. Our team includes a NABCEP PV System Inspector and a NABCEP PV Associate, and we trained with Studer Innotec in 2018.' },
+{ q: 'Do you work outside Trinidad?', a: 'Yes. We built a 75 kW solar farm in St. George’s, Grenada. Contact us about projects elsewhere in the Caribbean.' },
+{ q: 'Can I add more panels or batteries later?', a: 'Usually, if the inverter has spare capacity. We can plan for expansion in your first design.' }
+];
+---
+<Base title="Resources | ELCICS Ltd." description="How a solar installation works, common questions, warranty and support.">
+
+
+<section style="background: #f1f5f3; padding: 20px 24px 72px;">
+<Nav current="resources" />
+<div style="max-width: 1240px; margin: 72px auto 0;">
+<p style="margin: 0 0 16px; font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: 0.02em; color: #1d5f2f;">Resources</p>
+<h1 class="b-h1" style="margin: 0; max-width: 14em; font: 700 64px/66px 'Schibsted Grotesk', sans-serif; letter-spacing: -0.035em;">Answers before you call.</h1>
+<nav aria-label="On this page" style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 40px;">
+<a class="b-pill" href="#how">How it works</a><a class="b-pill" href="#faq">FAQ</a><a class="b-pill" href="#financing">Financing &amp; savings</a><a class="b-pill" href="#warranty">Warranty &amp; support</a>
+</nav>
+</div>
+</section>
+
+<section id="how" style="padding: 112px 24px;">
+<div style="max-width: 1240px; margin: 0 auto;">
+<h2 style="margin: 0 0 48px; font: 700 40px/44px 'Schibsted Grotesk', sans-serif; letter-spacing: -0.03em;">How it works</h2>
+<ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 40px;">
+<li style="display: flex; flex-direction: column; gap: 10px;"><span style="width: 44px; height: 44px; border-radius: 999px; background: #dde7e0; color: #1d5f2f; display: flex; align-items: center; justify-content: center; font: 700 18px/1 'Schibsted Grotesk', sans-serif;">1</span><span style="font: 600 21px/28px 'Schibsted Grotesk', sans-serif; letter-spacing: -0.015em;">Send your bill</span><span style="font-size: 15px; line-height: 24px; color: #5f6176;">Share a recent T&amp;TEC bill and what you need to keep running in an outage.</span></li>
+<li style="display: flex; flex-direction: column; gap: 10px;"><span style="width: 44px; height: 44px; border-radius: 999px; background: #dde7e0; color: #1d5f2f; display: flex; align-items: center; justify-content: center; font: 700 18px/1 'Schibsted Grotesk', sans-serif;">2</span><span style="font: 600 21px/28px 'Schibsted Grotesk', sans-serif; letter-spacing: -0.015em;">Site survey</span><span style="font-size: 15px; line-height: 24px; color: #5f6176;">We inspect your roof, wiring and space for batteries.</span></li>
+<li style="display: flex; flex-direction: column; gap: 10px;"><span style="width: 44px; height: 44px; border-radius: 999px; background: #dde7e0; color: #1d5f2f; display: flex; align-items: center; justify-content: center; font: 700 18px/1 'Schibsted Grotesk', sans-serif;">3</span><span style="font: 600 21px/28px 'Schibsted Grotesk', sans-serif; letter-spacing: -0.015em;">Design and quote</span><span style="font-size: 15px; line-height: 24px; color: #5f6176;">A system sized in kW and kWh, with named equipment and a written price.</span></li>
+<li style="display: flex; flex-direction: column; gap: 10px;"><span style="width: 44px; height: 44px; border-radius: 999px; background: #dde7e0; color: #1d5f2f; display: flex; align-items: center; justify-content: center; font: 700 18px/1 'Schibsted Grotesk', sans-serif;">4</span><span style="font: 600 21px/28px 'Schibsted Grotesk', sans-serif; letter-spacing: -0.015em;">Install and support</span><span style="font-size: 15px; line-height: 24px; color: #5f6176;">Installation, commissioning, then inspection and maintenance.</span></li>
+</ol>
+</div>
+</section>
+
+<section id="faq" style="background: #f7f7f7; padding: 112px 24px;">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start;">
+<div style="flex: 1 1 300px;">
+<h2 style="margin: 0 0 16px; font: 700 40px/44px 'Schibsted Grotesk', sans-serif; letter-spacing: -0.03em;">Frequently asked questions</h2>
+<p style="margin: 0 0 24px; color: #5f6176;">Can't find your question? Ask us directly.</p>
+<Contact class="b-btn b-outline" />
+</div>
+<div style="flex: 999 1 560px; min-width: 0;">
+{faqs.map((q) => (
+<details class="b-faq" style="border-top: 1px solid #c8c9d3;"><summary>{q.q}<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1d5f2f" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></summary><p style="margin: 0 0 24px; color: #5f6176;">{q.a}</p></details>
+))}
+<div style="border-top: 1px solid #c8c9d3;"></div>
+</div>
+</div>
+</section>
+
+<section id="financing" style="padding: 112px 24px;">
+<div style="max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 64px;">
+<div>
+<h2 style="margin: 0 0 16px; font: 700 40px/44px 'Schibsted Grotesk', sans-serif; letter-spacing: -0.03em;">Financing &amp; savings</h2>
+<p style="margin: 0 0 24px; color: #5f6176;">Your quote shows what the system costs and what it should save, worked out from your own bill.</p>
+<ul style="margin: 0; padding: 0 0 0 20px; color: #5f6176; display: flex; flex-direction: column; gap: 8px;">
+<li>Monthly energy use, from your bill</li>
+<li>Expected solar production for your roof</li>
+<li>Estimated monthly saving and payback period</li>
+</ul>
+</div>
+<div style="display: flex; flex-direction: column; gap: 16px;">
+<div style="background: #f1f5f3; border-radius: 28px; padding: 32px;"><h3 style="margin: 0 0 8px; font: 700 22px/28px 'Schibsted Grotesk', sans-serif;">Payment options</h3><p style="margin: 0; color: #5f6176; font-size: 16px; line-height: 26px;">Ask us about deposits and payment when you request your quote.</p></div>
+</div>
+</div>
+</section>
+
+<section id="warranty" style="background: #144221; color: #ffffff; padding: 112px 24px;">
+<div style="max-width: 1240px; margin: 0 auto;">
+<h2 style="margin: 0 0 12px; font: 700 40px/44px 'Schibsted Grotesk', sans-serif; letter-spacing: -0.03em; color: #ffffff;">Warranty &amp; support</h2>
+<p style="margin: 0; color: #dde7e0; max-width: 40em;">Equipment is covered by its manufacturer. Ask us for the warranty terms on each item in your quote, and on the installation.</p>
+<p style="margin: 32px 0 0; color: #dde7e0;">Need service on an existing system? <a href="/services/inspection-maintenance/" style="color: #ffffff; font-weight: 600;">Book an inspection</a></p>
+</div>
+</section>
+
+<section style="padding: 112px 24px;">
+<div style="max-width: 1240px; margin: 0 auto; background: #1d5f2f; border-radius: 36px; padding: 64px clamp(28px, 6vw, 80px); display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between; color: #ffffff;">
+<h2 style="margin: 0; max-width: 16em; font: 700 40px/46px 'Schibsted Grotesk', sans-serif; letter-spacing: -0.03em; color: #ffffff;">Ready for numbers for your property?</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 12px;"><a class="b-btn b-gold" href="/quote/">Get a quote</a><Contact class="b-btn b-ghostdark" /></div>
+</div>
+</section>
+
+</Base>

@@ -1,0 +1,95 @@
+---
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import Photo from '../../components/Photo.astro';
+import Contact from '../../components/Contact.astro';
+import type { PhotoId } from '../../data/photos';
+
+const projects = [
+  { img: 'HOME-08', alt: 'Sol-Ark off-grid system at a Cumuto residence', size: '25 kW', loc: 'Cumuto', title: 'Off-grid residence on Sol-Ark', type: 'Off-grid', cats: ['Residential', 'Off-grid'], href: '/projects/cumuto-off-grid/' },
+  { img: 'HOME-10', alt: 'Ground-mounted solar farm in St. George’s, Grenada', size: '75 kW', loc: 'St. George’s, Grenada', title: 'Ground-mounted solar farm', type: 'Solar farm', cats: ['Commercial', 'Grenada'] },
+  { img: 'HOME-06', alt: 'Sol-Ark whole-home backup system in Valencia', size: '12 kW', loc: 'Valencia', title: 'Whole-home battery backup', type: 'Battery backup', cats: ['Residential', 'Battery backup'] },
+  { img: 'HOME-07', alt: 'Solar array in Cumuto', size: '25 kW', loc: 'Cumuto', title: 'Solar array', type: 'Off-grid', cats: ['Residential', 'Off-grid'], href: '/projects/cumuto-off-grid/' },
+  { img: 'HOME-04', alt: 'Off-grid solar PV at a Matura guest house', size: '8 kW', loc: 'Matura', title: 'Off-grid guest house', type: 'Off-grid', cats: ['Commercial', 'Off-grid'] },
+  { img: 'HOME-05', alt: 'Inverter and lithium battery bank in Matura', size: '20 kWh', loc: 'Matura', title: '8 kW inverter with lithium storage', type: 'Battery backup', cats: ['Off-grid', 'Battery backup'] },
+  { img: 'HOME-09', alt: 'Townhouse backup systems at Innocent Manor, Chaguanas', size: '3 kW', loc: 'Innocent Manor, Chaguanas', title: 'Townhouse backup systems', type: 'Battery backup', cats: ['Residential', 'Battery backup'] },
+  { img: 'SERV-04', alt: 'Utility-scale solar farm installation by ELCICS', title: 'Solar farm installation', type: 'Solar farm', cats: ['Commercial'] },
+  { img: 'SERV-05', alt: 'Rooftop solar installation in progress', title: 'Rooftop solar installation', type: 'Rooftop', cats: ['Residential'] },
+] as { img: PhotoId; alt: string; size?: string; loc?: string; title: string; type: string; cats: string[]; href?: string }[];
+const filters = ['All', 'Residential', 'Commercial', 'Off-grid', 'Battery backup', 'Grenada'];
+const gallery = ['GAL-01', 'GAL-04', 'GAL-05', 'GAL-06', 'GAL-07', 'GAL-09', 'GAL-10', 'GAL-12'] as const;
+---
+<Base title="Projects | ELCICS Ltd." description="Solar and battery systems ELCICS has built, from townhouse backup in Chaguanas to a solar farm in Grenada.">
+
+
+<section style="background: #f1f5f3; padding: 20px 24px 80px;">
+<Nav current="projects" />
+<div style="max-width: 1240px; margin: 72px auto 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 40px; align-items: end;">
+<div>
+<p style="margin: 0 0 16px; font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: 0.02em; color: #1d5f2f;">Projects</p>
+<h1 class="b-h1" style="margin: 0; font: 700 64px/66px 'Schibsted Grotesk', sans-serif; letter-spacing: -0.035em;">Systems we have built</h1>
+</div>
+<p style="margin: 0; font-size: 19px; line-height: 30px; color: #5f6176; max-width: 30em;">Every project here is real ELCICS work, from 3 kW townhouse backup in Chaguanas to a 75 kW solar farm in Grenada.</p>
+</div>
+</section>
+
+<section style="padding: 56px 24px 96px;">
+<div style="max-width: 1240px; margin: 0 auto;">
+<div role="group" aria-label="Filter projects" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px;">
+{filters.map((f) => (
+<button class="b-chip" type="button" aria-pressed={f === 'All' ? 'true' : 'false'} data-filter={f}>{f}</button>
+))}
+</div>
+<p id="project-count" aria-live="polite" style="margin: 0 0 40px; font-size: 15px; color: #5f6176;">{projects.length} projects</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 48px 24px;">
+{projects.map((p) => { const Tag = p.href ? 'a' : 'div'; return (
+<Tag class="b-card" href={p.href} data-cats={p.cats.join('|')}>
+<span style="position: relative; display: block; border-radius: 28px; overflow: hidden; background: #dde7e0;"><Photo id={p.img} alt={p.alt} style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover;" /><span style="position: absolute; left: 16px; top: 16px; padding: 4px 12px; border-radius: 999px; background: rgba(255,255,255,0.92); color: #144221; font-size: 13px; line-height: 20px; font-weight: 600;">{p.type}</span></span>
+{p.size && <span style="display: flex; align-items: baseline; gap: 12px; margin-top: 18px;"><span style="font: 700 30px/34px 'Schibsted Grotesk', sans-serif; letter-spacing: -0.03em; color: #1d5f2f;">{p.size}</span><span style="font-size: 15px; line-height: 22px; color: #5f6176;">{p.loc}</span></span>}
+<span style={`margin-top: ${p.size ? 4 : 18}px; font: 600 19px/26px 'Schibsted Grotesk', sans-serif; letter-spacing: -0.01em;`}>{p.title}</span>
+</Tag>
+); })}
+</div>
+</div>
+</section>
+
+<section style="background: #f7f7f7; padding: 96px 24px;">
+<div style="max-width: 1240px; margin: 0 auto;">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 32px;">
+<div><h2 style="margin: 0; font: 700 40px/44px 'Schibsted Grotesk', sans-serif; letter-spacing: -0.03em;">More from our installs</h2><p style="margin: 12px 0 0; color: #5f6176;">A few more photos of our team's work.</p></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 16px;">
+{gallery.map((g) => (
+<figure style="margin: 0;"><Photo id={g} alt="Solar PV installation by ELCICS Ltd." style="display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 20px;" /><figcaption style="margin-top: 8px; font-size: 13px; line-height: 18px; color: #5f6176;">Solar PV installation by ELCICS Ltd.</figcaption></figure>
+))}
+</div>
+</div>
+</section>
+
+<section style="padding: 96px 24px;">
+<div style="max-width: 1240px; margin: 0 auto; background: #1d5f2f; border-radius: 36px; padding: 64px clamp(28px, 6vw, 80px); display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between; color: #ffffff;">
+<h2 style="margin: 0; max-width: 16em; font: 700 40px/46px 'Schibsted Grotesk', sans-serif; letter-spacing: -0.03em; color: #ffffff;">Want a system like one of these?</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 12px;"><a class="b-btn b-gold" href="/quote/">Get a quote</a><Contact class="b-btn b-ghostdark" /></div>
+</div>
+</section>
+
+<script>
+  const chips = [...document.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+  const cards = [...document.querySelectorAll<HTMLElement>('[data-cats]')];
+  const count = document.getElementById('project-count')!;
+  for (const chip of chips) {
+    chip.addEventListener('click', () => {
+      const f = chip.dataset.filter!;
+      for (const c of chips) c.setAttribute('aria-pressed', String(c === chip));
+      let n = 0;
+      for (const card of cards) {
+        const show = f === 'All' || card.dataset.cats!.split('|').includes(f);
+        card.hidden = !show;
+        if (show) n++;
+      }
+      count.textContent = `${n} ${n === 1 ? 'project' : 'projects'}${f === 'All' ? '' : ' · ' + f}`;
+    });
+  }
+</script>
+
+</Base>
