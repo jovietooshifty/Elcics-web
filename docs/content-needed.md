@@ -19,6 +19,8 @@ The approved design had blanks in brackets. None of them are published: each was
 - "You get a written report afterwards." (Inspection)
 - "Switches to battery in milliseconds." (Battery backup)
 
+- Hybrid systems are not legal in Trinidad, so every mention is removed from the pages. Please confirm that the battery backup wording is still right for what you can install and connect.
+
 ## Left out until you send it
 
 - **About:** milestones after 2018, headshots of both co-founders (initials for now), any Tobago projects, links to each brand's site
