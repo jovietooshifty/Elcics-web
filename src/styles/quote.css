@@ -20,15 +20,22 @@
 .sr,.del-text{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #quote select{appearance:none;padding-right:38px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%231d5f2f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E") no-repeat right 14px center}
 
-/* Appliance table */
-.loads{width:100%;border-collapse:collapse;table-layout:fixed}
-.loads th{padding:0 12px 10px 0;text-align:left;font-weight:600;font-size:15px;line-height:20px;border-bottom:1px solid #c8c9d3}
-.loads th:nth-child(2){width:110px}
-.loads th:nth-child(3){width:280px}
-.loads th:nth-child(4){width:44px;padding-right:0}
-.loads td{padding:12px 12px 12px 0;vertical-align:top;border-bottom:1px solid #dde7e0}
-.loads .c-del{padding-right:0}
-.cell-label{display:none}
+/* Appliance rows: one card each */
+.loads,.loads tbody{display:block;width:100%}
+.loads thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.loads tr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px 12px;padding:20px;margin-bottom:16px;border:1px solid #c8c9d3;border-radius:20px}
+.loads td{display:block;padding:0;border:0;min-width:0}
+.loads .c-name{grid-column:span 3}
+.loads .c-name,.loads .c-qty,.loads .c-hours{align-self:end}
+.loads .c-qty{order:1}
+.loads .c-hours{order:2}
+.loads .c-del{order:3;align-self:end;justify-self:end}
+.loads .c-rate{order:4;grid-column:span 3}
+.loads .c-when{order:5;grid-column:span 3}
+.split{display:block;margin-top:8px;font-size:14px;line-height:20px;color:#5f6176}
+.split[hidden]{display:none}
+.split span{display:block;margin-bottom:6px}
+.cell-label{display:block;margin-bottom:8px;font:600 15px/20px 'Public Sans',system-ui,sans-serif}
 .rate,.second{display:grid;grid-template-columns:minmax(0,1fr) 116px;gap:8px}
 .second{align-items:center;margin-top:8px;font-size:15px;line-height:20px;color:#5f6176}
 .second span{order:2;padding-left:4px}
@@ -87,16 +94,14 @@
 .sugg{position:absolute;z-index:20;left:0;right:0;top:calc(100% + 6px);margin:0;padding:6px;list-style:none;max-height:260px;overflow:auto;background:#fff;border:1px solid #c8c9d3;border-radius:16px;box-shadow:0 18px 40px -16px rgba(20,66,33,0.35)}
 .sugg li{padding:11px 14px;border-radius:10px;font:400 16px/22px 'Public Sans',system-ui,sans-serif;color:#33343f;cursor:pointer}
 .sugg li[aria-selected=true],.sugg li:hover{background:#dde7e0;color:#144221}
-/* Phones: each appliance row becomes a card */
+/* Phones: narrower cards */
 @media (max-width:720px){
-.loads,.loads tbody{display:block}
-.loads thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.loads tr{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px 12px;padding:20px;margin-bottom:16px;border:1px solid #c8c9d3;border-radius:20px}
-.loads td{display:block;padding:0;border:0;min-width:0}
-.loads .c-name,.loads .c-rate{grid-column:1/-1}
+.loads tr{grid-template-columns:110px minmax(0,1fr)}
+.loads .c-name,.loads .c-rate,.loads .c-when{grid-column:1/-1}
+.loads .c-qty,.loads .c-hours{grid-column:auto}
 .loads .c-rate{order:3}
-.loads .c-del{justify-self:end;align-self:end}
-.cell-label{display:block;margin-bottom:8px;font:600 15px/20px 'Public Sans',system-ui,sans-serif}
+.loads .c-when{order:4}
+.loads .c-del{order:5;grid-column:1/-1}
 .del{width:auto;height:52px;padding:0 8px}
 .del-text{position:static;width:auto;height:auto;clip-path:none}
 .under{flex-direction:column;align-items:stretch}

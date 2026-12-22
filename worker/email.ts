@@ -2,7 +2,7 @@
 // It never blocks or fails the request: if mail is not set up or Resend is down, the request is
 // still saved and the problem is only logged (without the customer's address).
 import { site } from '../src/data/site.ts';
-import { eachWatts, type Item } from '../src/lib/loads.ts';
+import { dailyTotal, eachWatts, isEstimate, useLabel, type Item } from '../src/lib/loads.ts';
 import type { Quote } from '../src/lib/quote.ts';
 import { html, Safe } from './html.ts';
 
@@ -23,6 +23,7 @@ function rating(i: Item): string {
   if (i.watts !== null) parts.push(`${num(i.watts)} W`);
   if (i.amps !== null) parts.push(`${num(i.amps)} A`);
   if (i.volts !== null) parts.push(`${num(i.volts)} V`);
+  if (i.btu) parts.push(`${num(i.btu)} BTU`);
   return parts.join(' × ');
 }
 
@@ -41,6 +42,7 @@ export function confirmation(q: Quote, ref: string, bill: SentBill | null): { su
   const subject = `We received your quote request (${ref})`;
   const first = q.name.split(/\s+/)[0] || q.name;
   const bills = billLines(q, bill);
+  const day = dailyTotal(q.items);
   const calls = [site.phone.label, site.mobile.label].join(' or ');
 
   const th = 'padding:8px 10px;text-align:left;font-size:12px;color:#5f6176;border-bottom:1px solid #dde7e0;font-weight:600;';
@@ -63,10 +65,10 @@ export function confirmation(q: Quote, ref: string, bill: SentBill | null): { su
 
 <h2 style="${h2}">Your appliances</h2>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #dde7e0;border-radius:8px;border-collapse:separate;">
-<tr><th style="${th}">Appliance</th><th style="${th}text-align:right;">Qty</th><th style="${th}">Rating given</th><th style="${th}text-align:right;">Total</th></tr>
-${q.items.map((i) => { const w = eachWatts(i); return html`<tr><td style="${td}">${i.name}</td><td style="${td}text-align:right;">${i.qty}</td><td style="${td}">${rating(i) || 'None given'}</td><td style="${td}text-align:right;white-space:nowrap;">${w === null ? 'To be confirmed' : power(w * i.qty)}</td></tr>`; })}
+<tr><th style="${th}">Appliance</th><th style="${th}text-align:right;">Qty</th><th style="${th}">Rating given</th><th style="${th}text-align:right;">Hours a day</th><th style="${th}text-align:right;">Total</th></tr>
+${q.items.map((i) => { const w = eachWatts(i); return html`<tr><td style="${td}">${i.name}${useLabel(i) ? html`<br><span style="font-size:12px;color:#5f6176;">${useLabel(i)} (your estimate)</span>` : ''}</td><td style="${td}text-align:right;">${i.qty}</td><td style="${td}">${rating(i) || 'None given'}</td><td style="${td}text-align:right;">${i.hours ? num(i.hours, 1) : '-'}</td><td style="${td}text-align:right;white-space:nowrap;">${w === null ? 'To be confirmed' : `${isEstimate(i) ? '≈ ' : ''}${power(w * i.qty)}`}</td></tr>`; })}
 </table>
-<p style="margin:8px 0 0;font-size:14px;color:#33343f;">${q.totalWatts ? html`<b>${power(q.totalWatts)}</b> if everything is on at once.` : 'We will work out your total load from the details above.'}${q.unrated ? ` ${q.unrated} ${q.unrated === 1 ? 'appliance has' : 'appliances have'} no power rating yet, so we'll confirm ${q.unrated === 1 ? 'it' : 'those'} with you.` : ''}</p>
+<p style="margin:8px 0 0;font-size:14px;color:#33343f;">${q.totalWatts ? html`<b>${power(q.totalWatts)}</b> if everything is on at once.` : 'We will work out your total load from the details above.'}${q.unrated ? ` ${q.unrated} ${q.unrated === 1 ? 'appliance has' : 'appliances have'} no power rating yet, so we'll confirm ${q.unrated === 1 ? 'it' : 'those'} with you.` : ''}${day.counted ? html` About <b>${num(day.kwh, 1)} kWh</b> a day from the appliances with a rating and hours of use.` : ''}</p>
 
 ${bills.length ? html`<h2 style="${h2}">Your electricity bill</h2><p style="margin:0;font-size:14px;line-height:22px;color:#33343f;">${bills.map((b, n) => html`${n ? new Safe('<br>') : ''}${b}`)}</p>` : ''}
 ${q.info ? html`<h2 style="${h2}">Additional information</h2><p style="margin:0;font-size:14px;line-height:22px;color:#33343f;white-space:pre-wrap;">${q.info}</p>` : ''}
@@ -83,9 +85,10 @@ ${q.info ? html`<h2 style="${h2}">Additional information</h2><p style="margin:0;
     'YOUR DETAILS', `Name: ${q.name}`, `Phone: ${q.phone}`, `Email: ${q.email}`,
     ...(q.location ? [`Location: ${q.location}`] : []), ...(q.need ? [`What you need: ${q.need}`] : []), '',
     'YOUR APPLIANCES',
-    ...q.items.map((i) => { const w = eachWatts(i); return `- ${i.name}, quantity ${i.qty}, rating ${rating(i) || 'none given'}${w === null ? ', total to be confirmed' : `, total ${power(w * i.qty)}`}`; }),
+    ...q.items.map((i) => { const w = eachWatts(i); return `- ${i.name}, quantity ${i.qty}, rating ${rating(i) || 'none given'}${i.hours ? `, ${num(i.hours, 1)} hours a day` : ''}${useLabel(i) ? `, ${useLabel(i)} (your estimate)` : ''}${w === null ? ', total to be confirmed' : `, total ${isEstimate(i) ? 'about ' : ''}${power(w * i.qty)}`}`; }),
     q.totalWatts ? `Total if everything is on at once: ${power(q.totalWatts)}` : 'We will work out your total load from the details above.',
     ...(q.unrated ? [`${q.unrated} of ${q.items.length} have no power rating yet, so we'll confirm them with you.`] : []),
+    ...(day.counted ? [`About ${num(day.kwh, 1)} kWh a day from the appliances with a rating and hours of use.`] : []),
     ...(bills.length ? ['', 'YOUR ELECTRICITY BILL', ...bills] : []),
     ...(q.info ? ['', 'ADDITIONAL INFORMATION', q.info] : []),
     '', `Something wrong or missing? Reply to this email or call us, and mention ${ref}.`, '',

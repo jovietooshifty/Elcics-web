@@ -44,9 +44,9 @@ const steps = [
 
   <fieldset>
     <legend>2. Your appliances</legend>
-    <p class="note" id="rating-help">For each appliance, enter how many you have. The power rating is optional, and <strong>watts (W) is best</strong>. You'll find it on the label at the back or side of the appliance. If you only see amps or volts, enter that instead. Not sure? Leave it blank.</p>
+    <p class="note" id="rating-help">For each appliance, enter how many you have. The power rating is optional, and <strong>watts (W) is best</strong>. You'll find it on the label at the back or side of the appliance. If you only see amps or volts, enter that instead. For an air conditioner you can choose BTU and enter its size, such as 12000. Not sure? Leave it blank. Also add roughly how many hours a day you use it, and whether that is mostly in the day or at night. These are estimates, so a guess is fine.</p>
     <table class="loads" aria-describedby="rating-help">
-      <thead><tr><th scope="col">Appliance</th><th scope="col">Quantity</th><th scope="col">Power rating <span class="b-hint">Optional</span></th><th scope="col"><span class="sr">Remove</span></th></tr></thead>
+      <thead><tr><th scope="col">Appliance</th><th scope="col">Quantity</th><th scope="col">Power rating <span class="b-hint">Optional</span></th><th scope="col">Hours a day <span class="b-hint">Optional</span></th><th scope="col">Used mostly <span class="b-hint">Optional</span></th><th scope="col"><span class="sr">Remove</span></th></tr></thead>
       <tbody id="rows"></tbody>
     </table>
     <p class="field-error" id="items-error" role="alert" hidden></p>
@@ -61,10 +61,12 @@ const steps = [
       <td class="c-rate"><span class="cell-label" aria-hidden="true">Power rating <span class="b-hint">Optional</span></span>
         <div class="rate">
           <input class="b-input" type="text" inputmode="decimal" data-f="value" maxlength="10" autocomplete="off">
-          <select class="b-input" data-f="unit"><option value="watts">Watts</option><option value="amps">Amps</option><option value="volts">Volts</option></select>
+          <select class="b-input" data-f="unit"><option value="watts">Watts</option><option value="amps">Amps</option><option value="volts">Volts</option><option value="btu">BTU</option></select>
         </div>
         <label class="second" hidden><span data-second></span><input class="b-input" type="text" inputmode="decimal" data-f="other" maxlength="10" autocomplete="off"></label>
       </td>
+      <td class="c-hours"><span class="cell-label" aria-hidden="true">Hours a day <span class="b-hint">Optional</span></span><input class="b-input" type="text" inputmode="decimal" data-f="hours" maxlength="5" placeholder="e.g. 4" autocomplete="off"></td>
+      <td class="c-when"><span class="cell-label" aria-hidden="true">Used mostly <span class="b-hint">Optional, estimate</span></span><select class="b-input" data-f="use"><option value="">Not sure</option><option value="day">Daytime</option><option value="night">Night</option><option value="mixed">Mixed day and night</option></select><label class="split" hidden><span>How is it split? Your best estimate is fine.</span><input class="b-input" type="text" data-f="split" maxlength="200" autocomplete="off" placeholder="e.g. 4 hours in the day, 3 at night"></label></td>
       <td class="c-del"><button type="button" class="del" data-del><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"></path></svg><span class="del-text">Remove</span></button></td>
     </tr>
   </template>

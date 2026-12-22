@@ -1,6 +1,6 @@
 import { endSession, note, samePassword, signedIn, startSession, tooMany } from './auth.ts';
 import { html, Safe } from './html.ts';
-import { eachWatts, type Item } from '../src/lib/loads.ts';
+import { BTU_PER_WATT, dailyByUse, dailyKwh, dailyTotal, eachWatts, isEstimate, useLabel, type Item } from '../src/lib/loads.ts';
 import { css } from './admin-css.ts';
 import type { AppEnv } from './index.ts';
 
@@ -153,11 +153,14 @@ function rating(i: Item): string {
   if (i.watts !== null) parts.push(`${num(i.watts)} W`);
   if (i.amps !== null) parts.push(`${num(i.amps)} A`);
   if (i.volts !== null) parts.push(`${num(i.volts)} V`);
+  if (i.btu) parts.push(`${num(i.btu)} BTU`);
   return parts.join(' × ');
 }
 
 function detail(r: Row, saved: boolean): Response {
   const items = JSON.parse(r.items) as Item[];
+  const day = dailyTotal(items);
+  const by = dailyByUse(items);
   const tel = intl(r.phone_digits);
   const months = r.bill_months ? ` for ${r.bill_months === 1 ? 'one month' : 'two months'}` : '';
   const typed = [r.bill_kwh !== null && `${num(r.bill_kwh)} kWh${months}`, r.bill_amount !== null && `TT$${r.bill_amount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}${months}`].filter(Boolean);
@@ -172,9 +175,12 @@ ${saved ? html`<p class="ok" role="status">Saved.</p>` : ''}
 <dt>Email</dt><dd><a href="mailto:${r.email}">${r.email}</a></dd>
 ${r.location ? html`<dt>Location</dt><dd>${r.location}</dd>` : ''}${r.need ? html`<dt>Needs</dt><dd>${r.need}</dd>` : ''}</dl></section>
 <section class="card"><h2>Loads</h2>
-<div class="tablewrap"><table class="loads"><thead><tr><th>Appliance</th><th class="r">Quantity</th><th>Rating given</th><th class="r">Each</th><th class="r">Total</th></tr></thead><tbody>
-${items.map((i) => { const w = eachWatts(i); return html`<tr><td data-l="Appliance">${i.name}</td><td data-l="Quantity" class="r">${i.qty}</td><td data-l="Rating given">${rating(i) || 'None'}</td>${w === null ? html`<td data-l="Total" class="r need" colspan="2">Needs rating</td>` : html`<td data-l="Each" class="r">${power(w)}</td><td data-l="Total" class="r">${power(w * i.qty)}</td>`}</tr>`; })}
-</tbody><tfoot><tr><th scope="row" colspan="4">Total if everything is on at once</th><td class="r">${r.total_watts ? power(r.total_watts) : 'Unknown'}</td></tr></tfoot></table></div>
+<div class="tablewrap"><table class="loads"><thead><tr><th>Appliance</th><th class="r">Quantity</th><th>Rating given</th><th class="r">Hours a day</th><th class="r">Each</th><th class="r">Total</th><th class="r">kWh a day</th></tr></thead><tbody>
+${items.map((i) => { const w = eachWatts(i), k = dailyKwh(i), est = isEstimate(i) ? '≈ ' : ''; return html`<tr><td data-l="Appliance"><span>${i.name}${useLabel(i) ? html`<br><span class="muted">${useLabel(i)}</span>` : ''}</span></td><td data-l="Quantity" class="r">${i.qty}</td><td data-l="Rating given">${rating(i) || 'None'}</td><td data-l="Hours a day" class="r">${i.hours ? num(i.hours, 1) : 'Not given'}</td>${w === null ? html`<td data-l="Total" class="r need" colspan="2">Needs rating</td>` : html`<td data-l="Each" class="r">${est}${power(w)}</td><td data-l="Total" class="r">${est}${power(w * i.qty)}</td>`}<td data-l="kWh a day" class="r">${k === null ? 'None' : est + num(k, 1)}</td></tr>`; })}
+</tbody><tfoot><tr><th scope="row" colspan="5">Total if everything is on at once</th><td class="r">${r.total_watts ? power(r.total_watts) : 'Unknown'}</td><td class="r">${day.counted ? num(day.kwh, 1) : 'None'}</td></tr></tfoot></table></div>
+${day.counted ? html`<p class="muted">Energy a day counts ${day.counted} of ${items.length} ${items.length === 1 ? 'appliance' : 'appliances'}: only those with both a rating and hours of use.</p>` : ''}
+${day.counted && items.some((i) => i.use) ? html`<p class="muted">By when it is used, from the customer's own estimates: daytime ${num(by.day, 1)} kWh, night ${num(by.night, 1)} kWh, mixed ${num(by.mixed, 1)} kWh${by.unsaid ? `, not said ${num(by.unsaid, 1)} kWh` : ''}. Mixed use is explained in the notes under each appliance.</p>` : ''}
+${items.some(isEstimate) ? html`<p class="muted">≈ marks a size worked out from BTU at about ${BTU_PER_WATT} BTU per watt. It is a rough guide, so check it against the nameplate.</p>` : ''}
 ${r.unrated ? html`<p class="warn">${r.unrated} of ${items.length} ${items.length === 1 ? 'appliance' : 'appliances'} ${r.unrated === 1 ? 'has' : 'have'} no usable rating and ${r.unrated === 1 ? 'is' : 'are'} not in the total.</p>` : ''}</section>
 <section class="card"><h2>Additional information</h2>${r.info ? html`<p class="pre">${r.info}</p>` : html`<p class="muted">Nothing added.</p>`}</section>
 </div><div>

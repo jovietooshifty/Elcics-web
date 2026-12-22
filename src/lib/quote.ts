@@ -40,11 +40,16 @@ export function parseItems(raw: unknown): { items: Item[]; error?: string; row?:
     const name = text(r.name, 100);
     const qty = readNumber(r.qty);
     const watts = readNumber(r.watts), amps = readNumber(r.amps), volts = readNumber(r.volts);
-    if (!name && qty === null && watts === null && amps === null && volts === null) continue;
+    const hours = readNumber(r.hours), btu = readNumber(r.btu);
+    if (!name && qty === null && watts === null && amps === null && volts === null && hours === null && btu === null) continue;
     if (!name) return { items, error: 'One of your rows has no appliance name.', row: at };
     if (qty === null || !Number.isInteger(qty) || qty < 1 || qty > 999) return { items, error: `Enter how many you have of "${name}".`, row: at };
     if (!inRange(watts, 1_000_000) || !inRange(amps, 5_000) || !inRange(volts, 50_000)) return { items, error: `Check the power rating for "${name}", or leave it blank.`, row: at };
-    items.push({ name, qty, watts, amps, volts });
+    if (!inRange(btu, 1_000_000)) return { items, error: `Check the BTU size for "${name}", or leave it blank.`, row: at };
+    if (!inRange(hours, 24)) return { items, error: `Hours a day for "${name}" must be a number up to 24, or leave it blank.`, row: at };
+    const use = r.use === 'day' || r.use === 'night' || r.use === 'mixed' ? r.use : null;
+    const split = use === 'mixed' ? text(r.split, 200).replace(/\n+/g, ' ') : '';
+    items.push({ name, qty, watts, amps, volts, btu, hours, use, split: split || null });
   }
   if (!items.length) return { items, error: 'Add at least one appliance.' };
   return { items };

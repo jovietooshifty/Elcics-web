@@ -1,5 +1,5 @@
 // Behaviour of the quote form (src/pages/quote.astro).
-import { eachWatts, readNumber } from './loads';
+import { dailyTotal, eachWatts, readNumber } from './loads';
 import { MAX_BILL_BYTES, MAX_ITEMS, parseQuote } from './quote';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -14,8 +14,8 @@ let file: File | null = null;
 
 // ---- Appliance rows ----
 const START_ROWS = 3;
-const examples = [['e.g. Air conditioner', 'e.g. 2', '900'], ['e.g. Refrigerator', 'e.g. 1', '150'], ['e.g. Pool pump', 'e.g. 1', '1100']] as const;
-type Field = 'name' | 'qty' | 'value' | 'unit' | 'other';
+const examples = [['e.g. Air conditioner', 'e.g. 2', '900', '8'], ['e.g. Refrigerator', 'e.g. 1', '150', '24'], ['e.g. Pool pump', 'e.g. 1', '1100', '6']] as const;
+type Field = 'name' | 'qty' | 'value' | 'unit' | 'other' | 'hours' | 'use' | 'split';
 const f = (row: Element, k: Field) => row.querySelector(`[data-f="${k}"]`) as HTMLInputElement;
 
 function labelRows() {
@@ -25,6 +25,9 @@ function labelRows() {
     f(row, 'qty').setAttribute('aria-label', `Quantity, ${n}`);
     f(row, 'value').setAttribute('aria-label', `Power rating, ${n}, optional`);
     f(row, 'unit').setAttribute('aria-label', `Rating unit, ${n}`);
+    f(row, 'hours').setAttribute('aria-label', `Hours a day, ${n}, optional`);
+    f(row, 'use').setAttribute('aria-label', `When it is used, ${n}, optional estimate`);
+    f(row, 'split').setAttribute('aria-label', `How the use is split between day and night, ${n}, estimate`);
     row.querySelector('[data-del]')!.setAttribute('aria-label', `Remove ${f(row, 'name').value.trim() || n}`);
   });
   $('add').hidden = rows.children.length >= MAX_ITEMS;
@@ -33,11 +36,20 @@ function labelRows() {
 function setUnit(row: HTMLElement) {
   const unit = f(row, 'unit').value;
   const second = row.querySelector<HTMLElement>('.second')!;
-  second.hidden = unit === 'watts';
-  if (unit === 'watts') f(row, 'other').value = '';
+  const single = unit === 'watts' || unit === 'btu';
+  second.hidden = single;
+  if (single) f(row, 'other').value = '';
   second.querySelector('[data-second]')!.textContent = unit === 'amps' ? 'Volts, if shown' : 'Amps, if shown';
   f(row, 'other').placeholder = unit === 'amps' ? 'e.g. 230' : 'e.g. 8';
-  f(row, 'value').placeholder = unit === 'watts' ? `e.g. ${row.dataset.eg ?? '100'}` : unit === 'amps' ? 'e.g. 8' : 'e.g. 230';
+  f(row, 'value').placeholder = unit === 'watts' ? `e.g. ${row.dataset.eg ?? '100'}` : unit === 'amps' ? 'e.g. 8' : unit === 'btu' ? 'e.g. 12000' : 'e.g. 230';
+}
+
+/** The split box only appears for mixed use. */
+function setUse(row: Element) {
+  const mixed = f(row, 'use').value === 'mixed';
+  const box = row.querySelector<HTMLElement>('.split')!;
+  box.hidden = !mixed;
+  if (!mixed) f(row, 'split').value = '';
 }
 
 function addRow(): HTMLElement {
@@ -46,6 +58,7 @@ function addRow(): HTMLElement {
   if (eg) {
     f(row, 'name').placeholder = eg[0];
     f(row, 'qty').placeholder = eg[1];
+    f(row, 'hours').placeholder = `e.g. ${eg[3]}`;
     row.dataset.eg = eg[2];
   }
   rows.append(row);
@@ -56,8 +69,9 @@ function addRow(): HTMLElement {
 
 function readRow(row: Element) {
   const unit = f(row, 'unit').value, value = f(row, 'value').value.trim(), other = f(row, 'other').value.trim();
-  const r = { name: f(row, 'name').value.trim(), qty: f(row, 'qty').value.trim(), watts: '', amps: '', volts: '' };
+  const r = { name: f(row, 'name').value.trim(), qty: f(row, 'qty').value.trim(), watts: '', amps: '', volts: '', btu: '', hours: f(row, 'hours').value.trim(), use: f(row, 'use').value, split: f(row, 'split').value.trim() };
   if (unit === 'watts') r.watts = value;
+  else if (unit === 'btu') r.btu = value;
   else if (unit === 'amps') { r.amps = value; r.volts = other; } else { r.volts = value; r.amps = other; }
   return r;
 }
@@ -65,13 +79,16 @@ function readRow(row: Element) {
 function showTotal() {
   const positive = (v: string) => { const n = readNumber(v); return n !== null && n > 0 ? n : null; };
   let watts = 0, rated = 0, listed = 0;
+  const lines: Parameters<typeof dailyTotal>[0] = [];
   for (const row of rows.children) {
     const r = readRow(row);
     if (!r.name) continue;
     listed++;
     const qty = positive(r.qty);
-    const each = eachWatts({ name: r.name, qty: 1, watts: positive(r.watts), amps: positive(r.amps), volts: positive(r.volts) });
+    const each = eachWatts({ name: r.name, qty: 1, watts: positive(r.watts), amps: positive(r.amps), volts: positive(r.volts), btu: positive(r.btu) });
     if (each !== null && qty !== null) { watts += each * qty; rated++; }
+    const hours = positive(r.hours);
+    if (qty !== null && hours !== null && hours <= 24) lines.push({ name: r.name, qty, watts: positive(r.watts), amps: positive(r.amps), volts: positive(r.volts), btu: positive(r.btu), hours });
   }
   const out = $('total');
   out.textContent = '';
@@ -82,6 +99,8 @@ function showTotal() {
     : `${Math.round(watts).toLocaleString('en-US')} W`;
   out.append('With everything on: ', strong);
   if (rated < listed) out.append(` (${rated} of ${listed} rated)`);
+  const day = dailyTotal(lines);
+  if (day.counted) out.append(` · about ${day.kwh.toLocaleString('en-US', { maximumFractionDigits: 1 })} kWh a day`);
 }
 
 $('add').addEventListener('click', () => f(addRow(), 'name').focus());
@@ -158,9 +177,10 @@ document.addEventListener('mousedown', (e) => { if (openBox && !openBox.contains
 rows.addEventListener('input', (e) => {
   const t = e.target as HTMLElement;
   const row = t.closest('tr')!;
-  if (['qty', 'value', 'other'].includes(t.dataset.f ?? '')) numbersOnly(t as HTMLInputElement);
+  if (['qty', 'value', 'other', 'hours'].includes(t.dataset.f ?? '')) numbersOnly(t as HTMLInputElement);
   if (t.dataset.f === 'name' && (e as InputEvent).inputType !== undefined) showSugg(boxOf(row), false);
   if (t.dataset.f === 'unit') setUnit(row);
+  if (t.dataset.f === 'use') setUse(row);
   if (t.dataset.f === 'name') labelRows();
   clear('items');
   showTotal();
@@ -263,7 +283,7 @@ function showErrors(errors: Record<string, string>, badRow = 0) {
   const first = ORDER.find((k) => errors[k]);
   if (first === 'items') {
     const row = rows.children[badRow] ?? rows.children[0]!;
-    const cell = f(row, !readRow(row).name ? 'name' : errors.items!.startsWith('Enter how many') ? 'qty' : 'value');
+    const cell = f(row, !readRow(row).name ? 'name' : errors.items!.startsWith('Enter how many') ? 'qty' : errors.items!.startsWith('Hours a day') ? 'hours' : 'value');
     cell.setAttribute('aria-invalid', 'true');
     cell.setAttribute('aria-describedby', 'items-error');
     cell.focus();

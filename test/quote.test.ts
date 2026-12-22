@@ -4,7 +4,7 @@ import { eachWatts, readNumber, totals } from '../src/lib/loads.ts';
 import { makeRef, parseItems, parseQuote, sniff } from '../src/lib/quote.ts';
 import { html } from '../worker/html.ts';
 
-const row = (o: object) => ({ name: 'AC', qty: '1', watts: '', amps: '', volts: '', ...o });
+const row = (o: object) => ({ name: 'AC', qty: '1', watts: '', amps: '', volts: '', btu: '', hours: '', use: '', split: '', ...o });
 const form = (o: Record<string, string>) => {
   const f = new FormData();
   for (const [k, v] of Object.entries({ name: 'Ann', phone: '868-555-0100', email: 'ann@example.com', items: JSON.stringify([row({ watts: '900' })]), ...o })) f.set(k, v);
@@ -75,4 +75,46 @@ test('references are readable', () => {
 test('customer text is escaped in the admin', () => {
   assert.equal(html`<p>${'<script>"x"</script>'}</p>`.s, '<p>&#60;script&#62;&#34;x&#34;&#60;/script&#62;</p>');
   assert.equal(html`${[html`<b>${'&'}</b>`, 0, null, false]}`.s, '<b>&#38;</b>0');
+});
+
+test('hours a day are optional, limited to 24, and feed a daily kWh estimate', async () => {
+  const { dailyKwh, dailyTotal } = await import('../src/lib/loads.ts');
+  const ok = parseItems(JSON.stringify([row({ watts: '1000', qty: '2', hours: '5' }), row({ name: 'Lamp', watts: '', hours: '' })]));
+  assert.equal(ok.error, undefined);
+  assert.equal(ok.items[0].hours, 5);
+  assert.equal(ok.items[1].hours, null);
+  assert.equal(dailyKwh(ok.items[0]), 10);
+  assert.deepEqual(dailyTotal(ok.items), { kwh: 10, counted: 1 });
+  for (const bad of ['25', '0', 'abc', '-3']) {
+    const r = parseItems(JSON.stringify([row({ watts: '900', hours: bad })]));
+    assert.match(r.error ?? '', /Hours a day/, bad);
+    assert.equal(r.row, 0);
+  }
+});
+
+test('an air conditioner size in BTU gives a marked estimate in watts', async () => {
+  const { isEstimate } = await import('../src/lib/loads.ts');
+  const r = parseItems(JSON.stringify([row({ name: 'AC', btu: '12,000', hours: '8' }), row({ name: 'Other AC', btu: '12000', watts: '1100' })]));
+  assert.equal(r.error, undefined);
+  assert.equal(eachWatts(r.items[0]), 1200);
+  assert.equal(isEstimate(r.items[0]), true);
+  assert.equal(eachWatts(r.items[1]), 1100, 'a real rating beats the BTU estimate');
+  assert.equal(isEstimate(r.items[1]), false);
+  assert.match(parseItems(JSON.stringify([row({ btu: 'big' })])).error ?? '', /BTU/);
+});
+
+test('time of use is day, night or mixed, and only mixed keeps the explanation', async () => {
+  const { useLabel, dailyByUse } = await import('../src/lib/loads.ts');
+  const r = parseItems(JSON.stringify([
+    row({ name: 'Pool pump', watts: '1000', hours: '4', use: 'day', split: 'ignored' }),
+    row({ name: 'Heater', watts: '500', hours: '2', use: 'night' }),
+    row({ name: 'AC', watts: '1000', hours: '8', use: 'mixed', split: '  3 hours in the day,\n5 at night  ' }),
+    row({ name: 'Fan', watts: '100', hours: '10', use: 'whenever' }),
+  ]));
+  assert.equal(r.error, undefined);
+  assert.deepEqual(r.items.map((i) => i.use), ['day', 'night', 'mixed', null]);
+  assert.deepEqual(r.items.map((i) => i.split), [null, null, '3 hours in the day, 5 at night', null]);
+  assert.equal(useLabel(r.items[2]), 'Mixed day and night: 3 hours in the day, 5 at night');
+  assert.equal(useLabel(r.items[3]), '');
+  assert.deepEqual(dailyByUse(r.items), { day: 4, night: 1, mixed: 8, unsaid: 1 });
 });
