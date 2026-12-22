@@ -85,9 +85,81 @@ function showTotal() {
 }
 
 $('add').addEventListener('click', () => f(addRow(), 'name').focus());
+/** Quantity takes whole numbers. Power ratings take digits and one decimal point. */
+function numbersOnly(el: HTMLInputElement) {
+  let v = el.value.replace(/[^\d.]/g, '');
+  if (el.dataset.f === 'qty') v = v.replace(/\./g, '');
+  else { const i = v.indexOf('.'); if (i >= 0) v = v.slice(0, i + 1) + v.slice(i + 1).replace(/\./g, ''); }
+  if (v !== el.value) el.value = v;
+}
+
+// ---- Appliance suggestions (own list, so the arrow always works) ----
+const common = [...document.querySelectorAll<HTMLOptionElement>('#appliance-names option')].map((o) => o.value);
+let openBox: HTMLElement | null = null;
+const boxOf = (row: Element) => row.querySelector('.combo') as HTMLElement;
+function closeSugg() {
+  if (!openBox) return;
+  openBox.querySelector<HTMLElement>('.sugg')!.hidden = true;
+  openBox.querySelector('input')!.setAttribute('aria-expanded', 'false');
+  openBox = null;
+}
+function showSugg(box: HTMLElement, all: boolean) {
+  const input = box.querySelector('input')!, list = box.querySelector<HTMLElement>('.sugg')!;
+  const q = input.value.trim().toLowerCase();
+  const hits = all || !q ? common : common.filter((n) => n.toLowerCase().includes(q));
+  if (openBox && openBox !== box) closeSugg();
+  if (!hits.length || (!all && hits.length === 1 && hits[0].toLowerCase() === q)) return closeSugg();
+  list.replaceChildren(...hits.map((n) => { const li = document.createElement('li'); li.role = 'option'; li.textContent = n; return li; }));
+  list.hidden = false;
+  input.setAttribute('aria-expanded', 'true');
+  openBox = box;
+}
+function pickName(box: HTMLElement, name: string) {
+  const input = box.querySelector('input')!;
+  input.value = name;
+  closeSugg();
+  input.dispatchEvent(new Event('input', { bubbles: true }));
+  f(box.closest('tr')!, 'qty').focus();
+}
+const moveSugg = (box: HTMLElement, d: number) => {
+  const items = [...box.querySelectorAll<HTMLElement>('.sugg li')];
+  const at = items.findIndex((li) => li.getAttribute('aria-selected') === 'true');
+  items.forEach((li) => li.removeAttribute('aria-selected'));
+  const next = items[(at + d + items.length) % items.length];
+  next.setAttribute('aria-selected', 'true');
+  next.scrollIntoView({ block: 'nearest' });
+};
+rows.addEventListener('mousedown', (e) => {
+  const t = e.target as HTMLElement;
+  const li = t.closest('.sugg li'), chev = t.closest('.chev');
+  if (li) { e.preventDefault(); pickName(li.closest('.combo') as HTMLElement, li.textContent!); }
+  else if (chev) {
+    e.preventDefault();
+    const box = chev.closest('.combo') as HTMLElement;
+    if (openBox === box) closeSugg(); else { box.querySelector('input')!.focus(); showSugg(box, true); }
+  }
+});
+rows.addEventListener('keydown', (e) => {
+  const t = e.target as HTMLElement;
+  if (t.dataset.f !== 'name') return;
+  const box = boxOf(t);
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    e.preventDefault();
+    if (openBox !== box) showSugg(box, true);
+    if (openBox) moveSugg(box, e.key === 'ArrowDown' ? 1 : -1);
+  } else if (e.key === 'Enter' && openBox === box) {
+    const on = box.querySelector('.sugg li[aria-selected=true]');
+    if (on) { e.preventDefault(); pickName(box, on.textContent!); }
+  } else if (e.key === 'Escape' && openBox) { e.stopPropagation(); closeSugg(); }
+});
+rows.addEventListener('focusout', (e) => { if (openBox && !openBox.contains((e as FocusEvent).relatedTarget as Node)) closeSugg(); });
+document.addEventListener('mousedown', (e) => { if (openBox && !openBox.contains(e.target as Node)) closeSugg(); });
+
 rows.addEventListener('input', (e) => {
   const t = e.target as HTMLElement;
   const row = t.closest('tr')!;
+  if (['qty', 'value', 'other'].includes(t.dataset.f ?? '')) numbersOnly(t as HTMLInputElement);
+  if (t.dataset.f === 'name' && (e as InputEvent).inputType !== undefined) showSugg(boxOf(row), false);
   if (t.dataset.f === 'unit') setUnit(row);
   if (t.dataset.f === 'name') labelRows();
   clear('items');
