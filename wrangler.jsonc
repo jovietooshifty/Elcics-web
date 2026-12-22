@@ -21,6 +21,8 @@
   ],
   // Daily tidy-up of spam records and expired sign-ins (4 am in Trinidad)
   "triggers": { "crons": ["0 8 * * *"] },
-  // Secret, set separately and never stored here: ADMIN_PASSWORD
+  // Confirmation emails (sent through Resend). The sender must be on a domain verified in Resend.
+  "vars": { "MAIL_FROM": "ELCICS Ltd. <quotes@elcicsltdtt.com>", "MAIL_REPLY_TO": "info@elcicsltdtt.com" },
+  // Secrets, set separately and never stored here: ADMIN_PASSWORD, RESEND_API_KEY
   "observability": { "enabled": true, "traces": { "enabled": true } }
 }

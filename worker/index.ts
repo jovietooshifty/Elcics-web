@@ -1,16 +1,30 @@
 import { admin } from './admin.ts';
 import { note, tidy, tooMany } from './auth.ts';
+import { sendConfirmation } from './email.ts';
 import { makeRef, MAX_BILL_BYTES, parseQuote, sniff, type Errors } from '../src/lib/quote.ts';
 
 // The password may not be set yet, and the admin handles that case.
-export type AppEnv = Omit<Env, 'ADMIN_PASSWORD'> & { ADMIN_PASSWORD?: string };
+export type AppEnv = Omit<Env, 'ADMIN_PASSWORD'> & { ADMIN_PASSWORD?: string; RESEND_API_KEY?: string };
 
 const json = (body: unknown, status = 200) =>
   Response.json(body, { status, headers: { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' } });
 
 const CALL = 'Please call us on (868) 682-1490.';
 
-async function submit(req: Request, env: AppEnv): Promise<Response> {
+/** At most three confirmations a day to one address, so the form can't be used to flood someone's inbox. */
+async function confirm(env: AppEnv, q: Parameters<typeof sendConfirmation>[1], ref: string, bill: { name: string; bytes: ArrayBuffer } | null): Promise<void> {
+  if (!env.RESEND_API_KEY) return;
+  try {
+    const recent = await env.DB.prepare('SELECT COUNT(*) AS n FROM quotes WHERE lower(email) = lower(?) AND created_at > ?').bind(q.email, Date.now() - 86_400_000).first<{ n: number }>();
+    if ((recent?.n ?? 0) > 3) return console.log(JSON.stringify({ event: 'confirmation_email', ref, status: 'skipped: too many to one address' }));
+    const status = await sendConfirmation(env, q, ref, bill ? { name: bill.name, size: bill.bytes.byteLength } : null);
+    console.log(JSON.stringify({ event: 'confirmation_email', ref, status }));
+  } catch (e) {
+    console.error(JSON.stringify({ event: 'confirmation_email', ref, status: `failed: ${e instanceof Error ? e.message : String(e)}`.replace(q.email, '[email]') }));
+  }
+}
+
+async function submit(req: Request, env: AppEnv, ctx: ExecutionContext): Promise<Response> {
   if (req.method !== 'POST') return json({ error: 'Not found' }, 404);
   const origin = req.headers.get('Origin');
   if (origin && origin !== new URL(req.url).origin) return json({ error: 'Not allowed' }, 403);
@@ -61,11 +75,13 @@ async function submit(req: Request, env: AppEnv): Promise<Response> {
     return json({ error: `We could not save your request. Nothing you typed is lost: press Send again, or call us on (868) 682-1490.` }, 500);
   }
   await note(env.DB, req, 'quote').catch(() => {});
+  // The confirmation email goes out after the answer, so a slow or failing mailer never holds up the form.
+  ctx.waitUntil(confirm(env, q, ref, bill));
   return json({ ok: true, ref });
 }
 
 export default {
-  async fetch(req, env): Promise<Response> {
+  async fetch(req, env, ctx): Promise<Response> {
     const url = new URL(req.url);
     const { pathname } = url;
     // Passwords and customer details only travel over https (except on this computer).
@@ -74,7 +90,7 @@ export default {
       return Response.redirect(url.href, 308);
     }
     try {
-      if (pathname === '/api/quote') return await submit(req, env);
+      if (pathname === '/api/quote') return await submit(req, env, ctx);
       if (pathname === '/admin' || pathname.startsWith('/admin/')) return await admin(req, env);
     } catch (e) {
       console.error(JSON.stringify({ event: 'unhandled', path: pathname, message: e instanceof Error ? e.message : String(e) }));
