@@ -14,7 +14,7 @@ The approved design had blanks in brackets. None of them are published: each was
 ## Please confirm (these come from the design)
 
 - "Every system is designed and signed off by certified people, not subcontracted." (About)
-- "Installed by NABCEP-certified technicians." (Home and services). The credentials on file are Junior Goodluck's.
+- "Installed by NABCEP-certified technicians." (Home and services). The credentials on file are Junior Goodluck's. Kerry Goodluck (Director) is listed with a NABCEP PV Associate badge: please confirm that credential is hers and send her photo.
 - "Equipment we supply, install and are trained on." (About). Only the Studer training is on file.
 - "You get a written report afterwards." (Inspection)
 - "Switches to battery in milliseconds." (Battery backup)

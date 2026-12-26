@@ -13,7 +13,7 @@ let id = crypto.randomUUID();
 let file: File | null = null;
 
 // ---- Appliance rows ----
-const START_ROWS = 3;
+const START_ROWS = 1;
 const examples = [['e.g. Air conditioner', 'e.g. 2', '900', '8'], ['e.g. Refrigerator', 'e.g. 1', '150', '24'], ['e.g. Pool pump', 'e.g. 1', '1100', '6']] as const;
 type Field = 'name' | 'qty' | 'value' | 'unit' | 'other' | 'hours' | 'use' | 'split';
 const f = (row: Element, k: Field) => row.querySelector(`[data-f="${k}"]`) as HTMLInputElement;
@@ -161,7 +161,7 @@ rows.addEventListener('mousedown', (e) => {
 rows.addEventListener('keydown', (e) => {
   const t = e.target as HTMLElement;
   if (t.dataset.f !== 'name') return;
-  const box = boxOf(t);
+  const box = boxOf(t.closest('tr')!);
   if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
     e.preventDefault();
     if (openBox !== box) showSugg(box, true);

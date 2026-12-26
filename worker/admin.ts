@@ -110,8 +110,14 @@ async function list(url: URL, env: AppEnv): Promise<Response> {
   const args: (string | number)[] = [];
   if (isStatus(status)) { where.push('status = ?'); args.push(status); }
   if (q) {
-    const like = (s: string) => `%${s.replace(/[\\%_]/g, '\\$&')}%`;
-    const digits = q.replace(/\D/g, '');
+    // The database refuses LIKE patterns over 50 bytes, so a long search is cut to fit.
+    const like = (s: string) => {
+      let t = s;
+      const make = () => `%${t.replace(/[\\%_]/g, '\\$&')}%`;
+      while (new TextEncoder().encode(make()).length > 48) t = t.slice(0, -1);
+      return make();
+    };
+    const digits = q.replace(/\D/g, '').slice(0, 40);
     where.push(`(name LIKE ? ESCAPE '\\' OR ref LIKE ? ESCAPE '\\' OR email LIKE ? ESCAPE '\\'${digits.length >= 3 ? ' OR phone_digits LIKE ?' : ''})`);
     args.push(like(q), like(q), like(q));
     if (digits.length >= 3) args.push(`%${digits}%`);
