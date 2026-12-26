@@ -1,10 +1,8 @@
 export const needs = [
   'Solar PV with battery backup',
-  'Solar PV only (lower bills)',
+  'Solar PV only',
   'Battery backup only',
   'Off-grid system',
-  'Solar water heater',
-  'EV charger',
   'Inspection or maintenance',
   'Not sure yet',
 ];
