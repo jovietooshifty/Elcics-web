@@ -18,7 +18,7 @@ interface Row {
 }
 
 const num = (n: number, d = 2) => n.toLocaleString('en-US', { maximumFractionDigits: d });
-export const power = (w: number) => (w >= 1000 ? `${num(w / 1000)} kW` : `${num(w, 1)} W`);
+export const power = (w: number) => (w >= 1000 ? `${num(w / 1000)}\u00a0kW` : `${num(w, 1)}\u00a0W`);
 const fileSize = (b: number) => (b < 1_048_576 ? `${Math.max(1, Math.round(b / 1024))} KB` : `${num(b / 1_048_576, 1)} MB`);
 const when = (ms: number) => new Date(ms).toLocaleString('en-GB', { timeZone: 'America/Port_of_Spain', day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true });
 
@@ -139,7 +139,7 @@ async function list(url: URL, env: AppEnv): Promise<Response> {
     const s = p.toString();
     return `/admin${s ? `?${s}` : ''}`;
   };
-  const tab = (key: string, label: string, count: number) => html`<a href="${link({ status: key, page: '' })}"${(isStatus(status) ? status : '') === key ? new Safe(' aria-current="page"') : ''}>${label} <span>${count}</span></a>`;
+  const tab = (key: string, label: string, count: number) => html`<a href="${link({ status: key, page: '' })}"${(isStatus(status) ? status : '') === key ? new Safe(' aria-current="page"') : ''}>${label} <span>${num(count, 0)}</span></a>`;
   return page(n('new') ? `(${n('new')} new) Requests` : 'Requests', html`
 <h1>Quote requests</h1>
 <nav class="tabs" aria-label="Filter by status">${tab('', 'All', all)}${Object.entries(STATUSES).map(([k, v]) => tab(k, v, n(k)))}</nav>

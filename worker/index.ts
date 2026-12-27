@@ -12,6 +12,16 @@ const json = (body: unknown, status = 200) =>
 const CALL = 'Please call us on (868) 682-1490.';
 
 /** At most three confirmations a day to one address, so the form can't be used to flood someone's inbox. */
+/** Keeps letters from any language, trims the middle of a long name, and always keeps the file type. */
+function billName(raw: string): string {
+  const clean = raw.replace(/[^\p{L}\p{N}\p{M} .()_-]/gu, '_').replace(/\s+/g, ' ').trim();
+  const dot = clean.lastIndexOf('.');
+  const ext = dot > 0 && clean.length - dot <= 6 ? clean.slice(dot) : '';
+  const stem = (ext ? clean.slice(0, dot) : clean).trim();
+  const kept = [...stem].length > 60 ? '…' + [...stem].slice(-60).join('').trim() : stem;
+  return (kept + ext).replace(/^_+(?=\.)/, '') || 'bill';
+}
+
 async function confirm(env: AppEnv, q: Parameters<typeof sendConfirmation>[1], ref: string, bill: { name: string; bytes: ArrayBuffer } | null): Promise<void> {
   if (!env.RESEND_API_KEY) return;
   try {
@@ -47,7 +57,7 @@ async function submit(req: Request, env: AppEnv, ctx: ExecutionContext): Promise
       const bytes = await file.arrayBuffer();
       const type = sniff(new Uint8Array(bytes, 0, Math.min(16, bytes.byteLength)));
       if (!type) errors.bill = 'Upload your bill as a JPG, PNG or PDF.';
-      else bill = { bytes, type, name: file.name.replace(/[^\w .()-]/g, '_').slice(-80) || 'bill' };
+      else bill = { bytes, type, name: billName(file.name) };
     }
   }
   if (Object.keys(errors).length) return json({ errors } satisfies { errors: Errors }, 422);

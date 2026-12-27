@@ -13,8 +13,8 @@ const quote = (o: Record<string, string> = {}) => {
 test('the email lists everything the customer gave and says we will reply', () => {
   const m = confirmation(quote(), 'EQ-ABC123', { name: 'bill.pdf', size: 2048 });
   assert.match(m.subject, /EQ-ABC123/);
-  assert.match(m.html, /To be confirmed/); assert.match(m.text, /to be confirmed/);
-  for (const s of ['868-555-0100', 'ann@example.com', '1.8 kW', '420 kWh for one month', 'bill.pdf (2 KB)', 'Pump runs 6 hours', 'shortly']) {
+  assert.match(m.html, /to be confirmed/); assert.match(m.text, /to be confirmed/);
+  for (const s of ['868-555-0100', 'ann@example.com', '1.8\u00a0kW', '420 kWh for one month', 'bill.pdf (2 KB)', 'Pump runs 6 hours', 'shortly']) {
     assert.ok(m.html.includes(s) && m.text.includes(s), s);
   }
 });

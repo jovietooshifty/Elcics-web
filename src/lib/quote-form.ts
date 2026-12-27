@@ -95,12 +95,12 @@ function showTotal() {
   if (!rated) return;
   const strong = document.createElement('strong');
   strong.textContent = watts >= 1000
-    ? `${(watts / 1000).toLocaleString('en-US', { maximumFractionDigits: 2 })} kW`
-    : `${Math.round(watts).toLocaleString('en-US')} W`;
+    ? `${(watts / 1000).toLocaleString('en-US', { maximumFractionDigits: 2 })}\u00a0kW`
+    : `${Math.round(watts).toLocaleString('en-US')}\u00a0W`;
   out.append('With everything on: ', strong);
   if (rated < listed) out.append(` (${rated} of ${listed} rated)`);
   const day = dailyTotal(lines);
-  if (day.counted) out.append(` · about ${day.kwh.toLocaleString('en-US', { maximumFractionDigits: 1 })} kWh a day`);
+  if (day.counted) out.append(` · about ${day.kwh.toLocaleString('en-US', { maximumFractionDigits: 1 })}\u00a0kWh a day`);
 }
 
 $('add').addEventListener('click', () => f(addRow(), 'name').focus());

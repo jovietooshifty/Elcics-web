@@ -62,9 +62,10 @@ main{padding:24px 16px 64px}
 .list{background:none;border:0}
 thead{display:none}
 .list tr,.loads tbody tr{background:#fff;border:1px solid #dde7e0;border-radius:14px;padding:12px 16px;margin-bottom:12px}
-.list td,.loads td{display:flex;justify-content:space-between;gap:16px;padding:6px 0;border:0;text-align:right;white-space:normal !important}
+.list td,.loads td{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;overflow-wrap:anywhere;padding:6px 0;border:0;text-align:right;white-space:normal !important}
 .list td::before,.loads td[data-l]::before{content:attr(data-l);color:#5f6176;text-align:left;flex:none}
-.list td:first-child{flex-wrap:wrap}.list td small{flex-basis:100%}
+.list td small{flex-basis:100%}
+.loads td[data-l="Appliance"]{flex-direction:column;flex-wrap:nowrap;text-align:left;align-items:stretch}
 .loads tfoot,.loads tfoot tr{display:flex;justify-content:space-between;width:100%}.loads tfoot th,.loads tfoot td{width:auto;padding:8px 0}
 }
 @media print{.top,.noprint,.back,[data-print],.row,.ok{display:none !important}body{background:#fff}main{padding:0;max-width:none}.card{border:0;padding:0 0 16px;break-inside:avoid}.cols{display:block}a{color:inherit;text-decoration:none}.wa{display:none}}
