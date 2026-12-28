@@ -6,17 +6,17 @@ import Contact from '../../components/Contact.astro';
 import type { PhotoId } from '../../data/photos';
 
 const projects = [
-  { img: 'HOME-08', alt: 'Sol-Ark off-grid system at a Cumuto residence', size: '25 kW', loc: 'Cumuto', title: 'Off-grid residence on Sol-Ark', type: 'Off-grid', cats: ['Residential', 'Off-grid'], href: '/projects/cumuto-off-grid/' },
-  { img: 'HOME-10', alt: 'Ground-mounted solar farm in St. George’s, Grenada', size: '75 kW', loc: 'St. George’s, Grenada', title: 'Ground-mounted solar farm', type: 'Solar farm', cats: ['Commercial', 'Grenada'] },
-  { img: 'HOME-06', alt: 'Sol-Ark whole-home backup system in Valencia', size: '12 kW', loc: 'Valencia', title: 'Whole-home battery backup', type: 'Battery backup', cats: ['Residential', 'Battery backup'] },
-  { img: 'HOME-07', alt: 'Solar array in Cumuto', size: '25 kW', loc: 'Cumuto', title: 'Solar array', type: 'Off-grid', cats: ['Residential', 'Off-grid'], href: '/projects/cumuto-off-grid/' },
-  { img: 'HOME-04', alt: 'Off-grid solar PV at a Matura guest house', size: '8 kW', loc: 'Matura', title: 'Off-grid guest house', type: 'Off-grid', cats: ['Commercial', 'Off-grid'] },
-  { img: 'HOME-05', alt: 'Inverter and lithium battery bank in Matura', size: '20 kWh', loc: 'Matura', title: '8 kW inverter with lithium storage', type: 'Battery backup', cats: ['Off-grid', 'Battery backup'] },
+  { img: 'HOME-08', alt: 'Sol-Ark off grid system at a Cumuto residence', size: '25 kW', loc: 'Cumuto', title: 'Off grid residence on Sol-Ark', type: 'Off grid', cats: ['Residential', 'Off grid'], href: '/projects/cumuto-off-grid/' },
+  { img: 'HOME-10', alt: 'Ground mounted solar farm in St. George’s, Grenada', size: '75 kW', loc: 'St. George’s, Grenada', title: 'Ground mounted solar farm', type: 'Solar farm', cats: ['Commercial', 'Grenada'] },
+  { img: 'HOME-06', alt: 'Sol-Ark whole home backup system in Valencia', size: '12 kW', loc: 'Valencia', title: 'Whole home battery backup', type: 'Battery backup', cats: ['Residential', 'Battery backup'] },
+  { img: 'HOME-07', alt: 'Solar array in Cumuto', size: '25 kW', loc: 'Cumuto', title: 'Solar array', type: 'Off grid', cats: ['Residential', 'Off grid'], href: '/projects/cumuto-off-grid/' },
+  { img: 'HOME-04', alt: 'Off grid solar PV at a Matura guest house', size: '8 kW', loc: 'Matura', title: 'Off grid guest house', type: 'Off grid', cats: ['Commercial', 'Off grid'] },
+  { img: 'HOME-05', alt: 'Inverter and lithium battery bank in Matura', size: '20 kWh', loc: 'Matura', title: '8 kW inverter with lithium storage', type: 'Battery backup', cats: ['Off grid', 'Battery backup'] },
   { img: 'HOME-09', alt: 'Townhouse backup systems at Innocent Manor, Chaguanas', size: '3 kW', loc: 'Innocent Manor, Chaguanas', title: 'Townhouse backup systems', type: 'Battery backup', cats: ['Residential', 'Battery backup'] },
-  { img: 'SERV-04', alt: 'Utility-scale solar farm installation by ELCICS', title: 'Solar farm installation', type: 'Solar farm', cats: ['Commercial'] },
+  { img: 'SERV-04', alt: 'Utility scale solar farm installation by ELCICS', title: 'Solar farm installation', type: 'Solar farm', cats: ['Commercial'] },
   { img: 'SERV-05', alt: 'Rooftop solar installation in progress', title: 'Rooftop solar installation', type: 'Rooftop', cats: ['Residential'] },
 ] as { img: PhotoId; alt: string; size?: string; loc?: string; title: string; type: string; cats: string[]; href?: string }[];
-const filters = ['All', 'Residential', 'Commercial', 'Off-grid', 'Battery backup', 'Grenada'];
+const filters = ['All', 'Residential', 'Commercial', 'Off grid', 'Battery backup', 'Grenada'];
 const gallery = ['GAL-01', 'GAL-04', 'GAL-05', 'GAL-06', 'GAL-07', 'GAL-09', 'GAL-10', 'GAL-12'] as const;
 ---
 <Base title="Projects | ELCICS Ltd." description="Solar and battery systems ELCICS has built, from townhouse backup in Chaguanas to a solar farm in Grenada.">
@@ -29,7 +29,7 @@ const gallery = ['GAL-01', 'GAL-04', 'GAL-05', 'GAL-06', 'GAL-07', 'GAL-09', 'GA
 <p style="margin: 0 0 16px; font-size: 14px; line-height: 20px; font-weight: 600; letter-spacing: 0.02em; color: #1d5f2f;">Projects</p>
 <h1 class="b-h1" style="margin: 0; font: 700 64px/66px 'Schibsted Grotesk', sans-serif; letter-spacing: -0.035em;">Systems we have built</h1>
 </div>
-<p style="margin: 0; font-size: 19px; line-height: 30px; color: #5f6176; max-width: 30em;">Every project here is real ELCICS work, from 3 kW townhouse backup in Chaguanas to a 75 kW solar farm in Grenada.</p>
+<p style="margin: 0; font-size: 19px; line-height: 30px; color: #5f6176; max-width: 30em;">Every project here is ELCICS work, from a 3 kW townhouse backup in Chaguanas to a 75 kW solar farm in Grenada.</p>
 </div>
 </section>
 

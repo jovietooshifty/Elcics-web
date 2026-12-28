@@ -41,13 +41,13 @@ test('appliance list: blank rows are skipped, incomplete rows are reported', () 
 });
 
 test('a complete request has no errors', () => {
-  const { quote, errors } = parseQuote(form({ bill_kwh: '1,200', bill_months: '2', need: 'Off-grid system' }));
+  const { quote, errors } = parseQuote(form({ bill_kwh: '1,200', bill_months: '2', need: 'Off grid system' }));
   assert.deepEqual(errors, {});
   assert.equal(quote.totalWatts, 900);
   assert.equal(quote.billKwh, 1200);
   assert.equal(quote.billMonths, 2);
   assert.equal(quote.phoneDigits, '8685550100');
-  assert.equal(quote.need, 'Off-grid system');
+  assert.equal(quote.need, 'Off grid system');
 });
 
 test('contact details are required and checked', () => {
