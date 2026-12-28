@@ -4,11 +4,11 @@
 .head p{margin:0;font-size:19px;line-height:30px;color:#5f6176;max-width:30em}
 .layout{display:flex;flex-direction:column;gap:32px}
 .main{min-width:0;max-width:100%}
-.reach{background:#f1f5f3;border-radius:20px;padding:18px 22px;font-size:15px;line-height:24px;color:#5f6176;overflow-wrap:break-word}
+.reach{background:#144221;border-radius:24px;padding:20px 24px;color:#fff}
 .reach p{margin:0}
-.reach .reach-title{font:700 19px/26px 'Schibsted Grotesk',sans-serif;letter-spacing:-0.01em;color:#33343f;margin-bottom:4px}
-.reach a{color:#1d5f2f;font-weight:600}
-.reach a[href^="tel:"]{white-space:nowrap}
+.reach .reach-title{font:700 20px/26px 'Schibsted Grotesk',sans-serif;letter-spacing:-0.01em;color:#fff}
+.reach .reach-nums{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.reach .reach-nums a{white-space:nowrap;padding-inline:12px}
 @media (min-width:1000px){
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:48px;align-items:start}
 .layout .main{grid-column:1;grid-row:1}

@@ -28,10 +28,7 @@ const steps = [
 
 <aside class="reach" aria-label="Contact us">
   <p class="reach-title">Rather talk to someone?</p>
-  <p>Call <a href={site.phone.href}>{site.phone.label}</a> or <a href={site.mobile.href}>{site.mobile.label}</a>{site.whatsapp && <> or <a href={`https://wa.me/${site.whatsapp}`}>WhatsApp us</a></>}.</p>
-  <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
-  <p>Riverview Park, Longdenville, Chaguanas. <a href={site.map}>Map</a></p>
-  {site.hours.length > 0 && <p>{site.hours.join(', ')}</p>}
+  <p class="reach-nums"><a class="b-btn b-btn-sm b-gold" href={site.phone.href}>{site.phone.label}</a><a class="b-btn b-btn-sm b-gold" href={site.mobile.href}>{site.mobile.label}</a></p>
 </aside>
 
 <div class="main">
