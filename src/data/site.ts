@@ -2,7 +2,7 @@
 // anything left empty is hidden on the pages rather than shown as a blank.
 export const site = {
   phone: { label: '(868) 682-1490', href: 'tel:+18686821490' },
-  mobile: { label: '1 (868) 620-2188', href: 'tel:+18686202188' },
+  mobile: { label: '(868) 620-2188', href: 'tel:+18686202188' },
   email: 'info@elcicsltdtt.com',
   facebook: 'https://www.facebook.com/Elcicstt2017/',
   instagram: 'https://www.instagram.com/elcicsltd.tt/',
