@@ -1,5 +1,6 @@
 import { readNumber, totals, type Item } from './loads.ts';
 import { needs } from './needs.ts';
+import { PIN_ERROR, parsePin } from './pin.ts';
 
 export const MAX_BILL_BYTES = 10 * 1024 * 1024;
 export const MAX_ITEMS = 60;
@@ -11,6 +12,7 @@ export interface Quote {
   phoneDigits: string;
   email: string;
   location: string;
+  pin: string;
   need: string;
   items: Item[];
   totalWatts: number;
@@ -64,6 +66,8 @@ export function parseQuote(form: FormData): { quote: Quote; errors: Errors; row?
   if (phoneDigits.length < 7 || phoneDigits.length > 15) errors.phone = 'Enter a phone number we can reach you on.';
   const email = text(form.get('email'), 200);
   if (!/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]{2,}$/.test(email)) errors.email = 'Enter your email address, like name@example.com.';
+  const pin = parsePin(text(form.get('pin'), 600));
+  if (pin === null) errors.pin = PIN_ERROR;
   const { items, error, row } = parseItems(form.get('items'));
   if (error) errors.items = error;
   const billKwh = readNumber(form.get('bill_kwh'));
@@ -81,6 +85,7 @@ export function parseQuote(form: FormData): { quote: Quote; errors: Errors; row?
       id: /^[0-9a-f-]{36}$/i.test(idRaw) ? idRaw.toLowerCase() : crypto.randomUUID(),
       name, phone, phoneDigits, email, items,
       location: text(form.get('location'), 150),
+      pin: pin ?? '',
       need: needs.includes(needRaw) ? needRaw : '',
       totalWatts: t.watts, unrated: t.unrated,
       billKwh, billAmount,

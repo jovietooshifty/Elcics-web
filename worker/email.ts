@@ -47,7 +47,7 @@ export function confirmation(q: Quote, ref: string, bill: SentBill | null): { su
   const wrap = 'word-break:break-word;overflow-wrap:anywhere;';
   const td = 'padding:10px 12px;font-size:14px;color:#33343f;border-bottom:1px solid #eef2ef;vertical-align:top;' + wrap;
   const h2 = 'margin:28px 0 8px;font-size:13px;letter-spacing:0.04em;text-transform:uppercase;color:#1d5f2f;font-weight:700;';
-  const row = (k: string, v: string) => html`<tr><td style="${'padding:4px 12px 4px 0;font-size:14px;color:#5f6176;white-space:nowrap;vertical-align:top;'}">${k}</td><td style="${'padding:4px 0;font-size:14px;color:#33343f;' + wrap}">${v}</td></tr>`;
+  const row = (k: string, v: unknown) => html`<tr><td style="${'padding:4px 12px 4px 0;font-size:14px;color:#5f6176;white-space:nowrap;vertical-align:top;'}">${k}</td><td style="${'padding:4px 0;font-size:14px;color:#33343f;' + wrap}">${v}</td></tr>`;
 
   const body = html`<!doctype html><html lang="en"><body style="margin:0;background:#f1f5f3;font-family:Arial,Helvetica,sans-serif;">
 <div style="display:none;max-height:0;overflow:hidden;">We received your request, reference ${ref}. We will reply ${reply()}.</div>
@@ -60,7 +60,7 @@ export function confirmation(q: Quote, ref: string, bill: SentBill | null): { su
 <p style="margin:0;font-size:14px;line-height:22px;color:#5f6176;">Your reference is <b style="color:#33343f;">${ref}</b>. In a hurry? Call us on ${calls}.</p>
 
 <h2 style="${h2}">Your details</h2>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${row('Name', q.name)}${row('Phone', q.phone)}${row('Email', q.email)}${q.location ? row('Location', q.location) : ''}${q.need ? row('What you need', q.need) : ''}</table>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${row('Name', q.name)}${row('Phone', q.phone)}${row('Email', q.email)}${q.location ? row('Location', q.location) : ''}${q.pin ? row('Pin location', html`<a href="${q.pin}" style="color:#1d5f2f;">Open in maps</a>`) : ''}${q.need ? row('What you need', q.need) : ''}</table>
 
 <h2 style="${h2}">Your appliances</h2>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #dde7e0;border-radius:8px;border-collapse:separate;">
@@ -81,7 +81,7 @@ ${q.info ? html`<h2 style="${h2}">Additional information</h2><p style="margin:0;
     `We received your quote request and a member of our team will reply to you ${reply()}. You don't need to do anything else.`,
     `Your reference is ${ref}. In a hurry? Call us on ${calls}.`, '',
     'YOUR DETAILS', `Name: ${q.name}`, `Phone: ${q.phone}`, `Email: ${q.email}`,
-    ...(q.location ? [`Location: ${q.location}`] : []), ...(q.need ? [`What you need: ${q.need}`] : []), '',
+    ...(q.location ? [`Location: ${q.location}`] : []), ...(q.pin ? [`Pin location: ${q.pin}`] : []), ...(q.need ? [`What you need: ${q.need}`] : []), '',
     'YOUR APPLIANCES',
     ...q.items.map((i) => { const w = eachWatts(i); return `- ${i.name}, quantity ${i.qty}, rating ${rating(i) || 'none given'}${i.hours ? `, ${num(i.hours, 1)} hours a day` : ''}${useLabel(i) ? `, ${useLabel(i)} (your estimate)` : ''}${w === null ? ', total to be confirmed' : `, total ${isEstimate(i) ? 'about ' : ''}${power(w * i.qty)}`}`; }),
     q.totalWatts ? `Total if everything is on at once: ${power(q.totalWatts)}` : 'We will work out your total load from the details above.',

@@ -43,3 +43,11 @@ test('nothing is sent until the key is set, and a failing mailer never throws', 
   const boom = async () => { throw new Error('network down'); };
   assert.match(await sendConfirmation(env, quote(), 'EQ-1', null, boom as typeof fetch), /network down/);
 });
+
+test('the email shows the pin location as a link, and leaves it out when there is none', () => {
+  const m = confirmation(quote({ pin: 'https://maps.app.goo.gl/AbC123' }), 'EQ-ABC123', null);
+  assert.ok(m.html.includes('href="https://maps.app.goo.gl/AbC123"') && m.html.includes('Pin location'));
+  assert.ok(m.text.includes('Pin location: https://maps.app.goo.gl/AbC123'));
+  const none = confirmation(quote(), 'EQ-ABC123', null);
+  assert.ok(!none.html.includes('Pin location') && !none.text.includes('Pin location'));
+});

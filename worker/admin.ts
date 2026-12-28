@@ -12,7 +12,7 @@ const isStatus = (s: unknown): s is Status => typeof s === 'string' && Object.ha
 
 interface Row {
   id: string; ref: string; created_at: number; status: Status; name: string; phone: string; phone_digits: string; email: string;
-  location: string; need: string; items: string; item_count: number; total_watts: number; unrated: number;
+  location: string; pin?: string; need: string; items: string; item_count: number; total_watts: number; unrated: number;
   bill_kwh: number | null; bill_amount: number | null; bill_months: number | null;
   bill_key: string | null; bill_name: string | null; bill_type: string | null; bill_size: number | null; info: string; notes: string;
 }
@@ -179,7 +179,7 @@ ${saved ? html`<p class="ok" role="status">Saved.</p>` : ''}
 <section class="card"><h2>Contact</h2><dl>
 <dt>Phone</dt><dd class="phones"><a href="tel:+${tel}">${r.phone}</a> <a class="wa" href="https://wa.me/${tel}" rel="noreferrer">Open in WhatsApp</a></dd>
 <dt>Email</dt><dd><a href="mailto:${r.email}">${r.email}</a></dd>
-${r.location ? html`<dt>Location</dt><dd>${r.location}</dd>` : ''}${r.need ? html`<dt>Needs</dt><dd>${r.need}</dd>` : ''}</dl></section>
+${r.location ? html`<dt>Location</dt><dd>${r.location}</dd>` : ''}${r.pin?.startsWith('https://') ? html`<dt>Pin</dt><dd><a href="${r.pin}" target="_blank" rel="noreferrer noopener">Open in maps</a></dd>` : ''}${r.need ? html`<dt>Needs</dt><dd>${r.need}</dd>` : ''}</dl></section>
 <section class="card"><h2>Loads</h2>
 <div class="tablewrap"><table class="loads"><thead><tr><th>Appliance</th><th class="r">Quantity</th><th>Rating given</th><th class="r">Hours a day</th><th class="r">Each</th><th class="r">Total</th><th class="r">kWh a day</th></tr></thead><tbody>
 ${items.map((i) => { const w = eachWatts(i), k = dailyKwh(i), est = isEstimate(i) ? '≈ ' : ''; return html`<tr><td data-l="Appliance"><span>${i.name}${useLabel(i) ? html`<br><span class="muted">${useLabel(i)}</span>` : ''}</span></td><td data-l="Quantity" class="r">${i.qty}</td><td data-l="Rating given">${rating(i) || 'None'}</td><td data-l="Hours a day" class="r">${i.hours ? num(i.hours, 1) : 'Not given'}</td>${w === null ? html`<td data-l="Total" class="r need" colspan="2">Needs rating</td>` : html`<td data-l="Each" class="r">${est}${power(w)}</td><td data-l="Total" class="r">${est}${power(w * i.qty)}</td>`}<td data-l="kWh a day" class="r">${k === null ? 'None' : est + num(k, 1)}</td></tr>`; })}

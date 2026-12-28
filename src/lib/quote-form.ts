@@ -1,5 +1,6 @@
 // Behaviour of the quote form (src/pages/quote.astro).
 import { dailyTotal, eachWatts, readNumber } from './loads';
+import { pinFromPosition } from './pin';
 import { MAX_BILL_BYTES, MAX_ITEMS, parseQuote } from './quote';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -245,7 +246,7 @@ for (const type of ['dragleave', 'drop']) drop.addEventListener(type, () => drop
 drop.addEventListener('drop', (e) => { e.preventDefault(); picking = pick(e.dataTransfer?.files[0]); });
 
 // ---- Errors ----
-const ORDER = ['name', 'phone', 'email', 'items', 'bill', 'bill_kwh', 'bill_amount'];
+const ORDER = ['name', 'phone', 'email', 'pin', 'items', 'bill', 'bill_kwh', 'bill_amount'];
 const input = (k: string) => form.elements.namedItem(k) as HTMLInputElement | null;
 const hasOwnLine = (k: string) => k === 'items' || k === 'bill';
 
@@ -292,6 +293,28 @@ function showErrors(errors: Record<string, string>, badRow = 0) {
 form.addEventListener('input', (e) => {
   const { name } = e.target as HTMLInputElement;
   if (ORDER.includes(name) && !hasOwnLine(name)) clear(name);
+});
+
+// ---- Pin location ----
+const here = $<HTMLButtonElement>('pin-here');
+const pinStatus = $('pin-status');
+if (!('geolocation' in navigator)) here.hidden = true;
+here.addEventListener('click', () => {
+  here.disabled = true;
+  pinStatus.textContent = 'Finding your location. Your browser may ask for permission.';
+  navigator.geolocation.getCurrentPosition(
+    ({ coords }) => {
+      input('pin')!.value = pinFromPosition(coords.latitude, coords.longitude);
+      clear('pin');
+      pinStatus.textContent = 'Added. Only use this if you are at the property right now.';
+      here.disabled = false;
+    },
+    () => {
+      pinStatus.textContent = 'We could not get your location. You can paste a Google Maps link instead.';
+      here.disabled = false;
+    },
+    { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 },
+  );
 });
 
 // ---- Start ----

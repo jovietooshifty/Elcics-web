@@ -72,10 +72,10 @@ async function submit(req: Request, env: AppEnv, ctx: ExecutionContext): Promise
   try {
     if (bill && key) await env.BILLS.put(key, bill.bytes);
     await env.DB.prepare(
-      `INSERT INTO quotes (id, ref, created_at, name, phone, phone_digits, email, location, need, items, item_count,
+      `INSERT INTO quotes (id, ref, created_at, name, phone, phone_digits, email, location, pin, need, items, item_count,
         total_watts, unrated, bill_kwh, bill_amount, bill_months, bill_key, bill_name, bill_type, bill_size, info)
-       VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
-    ).bind(q.id, ref, Date.now(), q.name, q.phone, q.phoneDigits, q.email, q.location, q.need, JSON.stringify(q.items), q.items.length,
+       VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
+    ).bind(q.id, ref, Date.now(), q.name, q.phone, q.phoneDigits, q.email, q.location, q.pin, q.need, JSON.stringify(q.items), q.items.length,
       q.totalWatts, q.unrated, q.billKwh, q.billAmount, q.billMonths, key, bill?.name ?? null, bill?.type ?? null, bill?.bytes.byteLength ?? null, q.info).run();
   } catch (e) {
     if (key) await env.BILLS.delete(key).catch(() => {});

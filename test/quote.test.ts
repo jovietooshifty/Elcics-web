@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { eachWatts, readNumber, totals } from '../src/lib/loads.ts';
+import { parsePin } from '../src/lib/pin.ts';
 import { makeRef, parseItems, parseQuote, sniff } from '../src/lib/quote.ts';
 import { html } from '../worker/html.ts';
 
@@ -117,4 +118,26 @@ test('time of use is day, night or mixed, and only mixed keeps the explanation',
   assert.equal(useLabel(r.items[2]), 'Mixed day and night: 3 hours in the day, 5 at night');
   assert.equal(useLabel(r.items[3]), '');
   assert.deepEqual(dailyByUse(r.items), { day: 4, night: 1, mixed: 8, unsaid: 1 });
+});
+
+test('pin location is optional, and only map links or coordinates are kept', () => {
+  assert.equal(parsePin(''), '');
+  assert.equal(parsePin('   '), '');
+  assert.equal(parsePin('https://maps.app.goo.gl/AbC123xyz'), 'https://maps.app.goo.gl/AbC123xyz');
+  assert.equal(parsePin('maps.app.goo.gl/AbC123xyz'), 'https://maps.app.goo.gl/AbC123xyz');
+  assert.equal(parsePin('http://www.google.com/maps/place/Couva/@10.4,-61.4,15z'), 'https://www.google.com/maps/place/Couva/@10.4,-61.4,15z');
+  assert.equal(parsePin('https://maps.google.com/?q=10.5,-61.4'), 'https://maps.google.com/?q=10.5,-61.4');
+  assert.equal(parsePin('10.5167, -61.4167'), 'https://www.google.com/maps?q=10.5167,-61.4167');
+  assert.equal(parsePin('(10.5167 -61.4167)'), 'https://www.google.com/maps?q=10.5167,-61.4167');
+  for (const bad of ['javascript:alert(1)', 'https://evil.example.com/maps', 'https://www.google.com/search?q=x', 'https://user:pw@maps.app.goo.gl/x', 'my house near the church', '95, 10', '10, 190', 'https://maps.app.goo.gl/' + 'a'.repeat(500), 'data:text/html,hi']) {
+    assert.equal(parsePin(bad), null, bad);
+  }
+});
+
+test('the form keeps a good pin, drops a blank one and rejects a bad one', () => {
+  assert.equal(parseQuote(form({ pin: 'https://maps.app.goo.gl/AbC123' })).quote.pin, 'https://maps.app.goo.gl/AbC123');
+  const blank = parseQuote(form({}));
+  assert.equal(blank.quote.pin, '');
+  assert.equal(blank.errors.pin, undefined);
+  assert.match(parseQuote(form({ pin: 'javascript:alert(1)' })).errors.pin!, /Google Maps/);
 });

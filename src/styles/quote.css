@@ -14,6 +14,9 @@
 #quote .typed{grid-template-columns:repeat(3,minmax(0,1fr))}
 #quote .b-label>span:first-child{min-height:20px;line-height:20px}
 #quote .wide{grid-column:1/-1}
+#quote .pin-help{margin:8px 0 0;max-width:42em;color:#5f6176;font-size:14px;line-height:22px}
+#quote .pin-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:12px}
+#quote .pin-status{margin:0;min-width:0;flex:1 1 220px;color:#5f6176;font-size:14px;line-height:22px;overflow-wrap:anywhere}
 .note{margin:0 0 24px;max-width:42em;color:#5f6176;font-size:16px;line-height:26px}
 .note strong{color:#33343f}
 .trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}

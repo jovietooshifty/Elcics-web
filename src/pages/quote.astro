@@ -38,6 +38,11 @@ const steps = [
       <label class="b-label">Email<input class="b-input" type="email" name="email" autocomplete="email" maxlength="200" required></label>
       <label class="b-label"><span>Location <span class="b-hint">Optional</span></span><input class="b-input" type="text" name="location" autocomplete="address-level2" maxlength="150" placeholder="e.g. Couva"></label>
       <label class="b-label"><span>What you need <span class="b-hint">Optional</span></span><select class="b-input" name="need"><option value="">Choose one</option>{needs.map((n) => <option>{n}</option>)}</select></label>
+      <div class="wide">
+        <label class="b-label"><span>Pin location <span class="b-hint">Optional, but recommended</span></span><input class="b-input" type="text" name="pin" inputmode="url" autocomplete="off" maxlength="500" placeholder="Paste a Google Maps link" aria-describedby="pin-help"></label>
+        <p class="pin-help" id="pin-help">A pin helps us find your property and plan the site survey. In Google Maps, press and hold on your property, tap Share, then copy the link and paste it here. If you are at the property now, you can use your current location instead.</p>
+        <div class="pin-tools"><button class="b-btn b-btn-sm b-outline" type="button" id="pin-here">Use my current location</button><p id="pin-status" class="pin-status" role="status"></p></div>
+      </div>
     </div>
     <div class="trap" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
   </fieldset>
