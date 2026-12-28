@@ -26,6 +26,14 @@ const steps = [
 <section style="padding: 72px 24px 112px;">
 <div class="b-wrap layout">
 
+<aside class="reach" aria-label="Contact us">
+  <p class="reach-title">Rather talk to someone?</p>
+  <p>Call <a href={site.phone.href}>{site.phone.label}</a> or <a href={site.mobile.href}>{site.mobile.label}</a>{site.whatsapp && <> or <a href={`https://wa.me/${site.whatsapp}`}>WhatsApp us</a></>}.</p>
+  <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+  <p>Riverview Park, Longdenville, Chaguanas. <a href={site.map}>Map</a></p>
+  {site.hours.length > 0 && <p>{site.hours.join(', ')}</p>}
+</aside>
+
 <div class="main">
 <form id="quote" novalidate>
   <noscript><p class="alert">This form needs JavaScript. Please call us on {site.phone.label} or email {site.email}.</p></noscript>
@@ -117,20 +125,7 @@ const steps = [
 </div>
 </div>
 
-<aside>
-  <div class="talk">
-    <h2>Rather talk to someone?</h2>
-    <p>Call the office and we'll take your details over the phone.</p>
-    {site.whatsapp && <Contact class="b-btn b-gold" />}
-    <a class:list={['b-btn', site.whatsapp ? 'b-ghostdark' : 'b-gold']} href={site.phone.href}>Call {site.phone.label}</a>
-  </div>
-  <dl class="facts">
-    <div><dt>Office</dt><dd>Riverview Park, Longdenville,<br>Chaguanas, Trinidad, W.I.<br><a href={site.map}>Open in Google Maps</a></dd></div>
-    <div><dt>Phone</dt><dd><a href={site.phone.href}>{site.phone.label}</a><br><a href={site.mobile.href}>{site.mobile.label}</a></dd></div>
-    <div><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
-    {site.hours.length > 0 && <div><dt>Hours</dt><dd>{site.hours.map((h) => <>{h}<br /></>)}</dd></div>}
-  </dl>
-</aside>
+
 </div>
 </section>
 

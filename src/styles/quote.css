@@ -2,9 +2,18 @@
 .head{padding-top:72px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px 40px;align-items:end}
 .head h1{margin:0;font:700 64px/66px 'Schibsted Grotesk',sans-serif;letter-spacing:-0.035em}
 .head p{margin:0;font-size:19px;line-height:30px;color:#5f6176;max-width:30em}
-.layout{display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start}
-.main{flex:999 1 600px;min-width:0;max-width:100%}
-.layout aside{flex:1 1 300px;display:flex;flex-direction:column;gap:20px}
+.layout{display:flex;flex-direction:column;gap:32px}
+.main{min-width:0;max-width:100%}
+.reach{background:#f1f5f3;border-radius:20px;padding:18px 22px;font-size:15px;line-height:24px;color:#5f6176;overflow-wrap:break-word}
+.reach p{margin:0}
+.reach .reach-title{font:700 19px/26px 'Schibsted Grotesk',sans-serif;letter-spacing:-0.01em;color:#33343f;margin-bottom:4px}
+.reach a{color:#1d5f2f;font-weight:600}
+.reach a[href^="tel:"]{white-space:nowrap}
+@media (min-width:1000px){
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:48px;align-items:start}
+.layout .main{grid-column:1;grid-row:1}
+.layout .reach{grid-column:2;grid-row:1;position:sticky;top:24px}
+}
 
 #quote{display:flex;flex-direction:column;gap:56px}
 #quote fieldset{position:relative;border:0;margin:0;padding:0;min-width:0}
@@ -72,12 +81,6 @@
 .ref{white-space:nowrap}
 
 /* Side column and next steps */
-.talk{display:flex;flex-direction:column;gap:12px;background:#144221;color:#fff;border-radius:28px;padding:32px}
-.talk h2{margin:0;font:700 26px/32px 'Schibsted Grotesk',sans-serif;letter-spacing:-0.02em}
-.talk p{margin:0 0 12px;color:#dde7e0;font-size:16px}
-.facts{margin:0;background:#f7f7f7;border-radius:28px;padding:32px;display:flex;flex-direction:column;gap:20px;font-size:16px;line-height:26px}
-.facts dt{font-weight:600}
-.facts dd{margin:0;color:#5f6176}
 .next-title{margin:0 0 40px;font:700 40px/44px 'Schibsted Grotesk',sans-serif;letter-spacing:-0.03em}
 .next{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:24px}
 .next li{background:#fff;border-radius:28px;padding:28px;display:flex;flex-direction:column;gap:10px}
