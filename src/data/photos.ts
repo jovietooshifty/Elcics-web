@@ -26,7 +26,6 @@ import prod07 from '../../images/03-products/PROD-07_battery-goodwe.webp';
 import prod08 from '../../images/03-products/PROD-08_battery-deye.webp';
 import prod09 from '../../images/03-products/PROD-09_battery-pytes.webp';
 import prod10 from '../../images/03-products/PROD-10_elcics-solar-water-heater.jpg';
-import prod11 from '../../images/03-products/PROD-11_ev-charger-goodwe-hca.webp';
 import serv02 from '../../images/04-services/SERV-02_card-residential-solar-systems.jpg';
 import serv03 from '../../images/04-services/SERV-03_card-solar-water-heaters.jpg';
 import serv04 from '../../images/04-services/SERV-04_solar-farm-installation.jpg';
@@ -60,7 +59,6 @@ export const photos = {
   'PROD-08': prod08,
   'PROD-09': prod09,
   'PROD-10': prod10,
-  'PROD-11': prod11,
   'SERV-02': serv02,
   'SERV-03': serv03,
   'SERV-04': serv04,
