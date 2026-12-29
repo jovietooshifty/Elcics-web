@@ -48,7 +48,7 @@
 .split[hidden]{display:none}
 .split span{display:block;margin-bottom:6px}
 .cell-label{display:block;margin-bottom:8px;font:600 15px/20px 'Public Sans',system-ui,sans-serif}
-.rate,.second{display:grid;grid-template-columns:minmax(0,1fr) 116px;gap:8px}
+.rate,.second{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:8px}
 .second{align-items:center;margin-top:8px;font-size:15px;line-height:20px;color:#5f6176}
 .second span{order:2;padding-left:4px}
 .del{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;width:44px;height:52px;border:0;border-radius:12px;background:none;color:#5f6176;cursor:pointer;font:600 15px/20px 'Public Sans',system-ui,sans-serif}

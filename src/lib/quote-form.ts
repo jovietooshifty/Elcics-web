@@ -37,12 +37,12 @@ function labelRows() {
 function setUnit(row: HTMLElement) {
   const unit = f(row, 'unit').value;
   const second = row.querySelector<HTMLElement>('.second')!;
-  const single = unit === 'watts' || unit === 'btu';
-  second.hidden = single;
-  if (single) f(row, 'other').value = '';
-  second.querySelector('[data-second]')!.textContent = unit === 'amps' ? 'Volts, if shown' : 'Amps, if shown';
-  f(row, 'other').placeholder = unit === 'amps' ? 'e.g. 230' : 'e.g. 8';
-  f(row, 'value').placeholder = unit === 'watts' ? `e.g. ${row.dataset.eg ?? '100'}` : unit === 'amps' ? 'e.g. 8' : unit === 'btu' ? 'e.g. 12000' : 'e.g. 230';
+  const pair = unit === 'amps';
+  second.hidden = !pair;
+  if (!pair) f(row, 'other').value = '';
+  second.querySelector('[data-second]')!.textContent = 'Volts';
+  f(row, 'other').placeholder = 'e.g. 230';
+  f(row, 'value').placeholder = unit === 'watts' ? `e.g. ${row.dataset.eg ?? '100'}` : pair ? 'Amps, e.g. 8' : 'e.g. 12000';
 }
 
 /** The split box only appears for mixed use. */
@@ -73,7 +73,7 @@ function readRow(row: Element) {
   const r = { name: f(row, 'name').value.trim(), qty: f(row, 'qty').value.trim(), watts: '', amps: '', volts: '', btu: '', hours: f(row, 'hours').value.trim(), use: f(row, 'use').value, split: f(row, 'split').value.trim() };
   if (unit === 'watts') r.watts = value;
   else if (unit === 'btu') r.btu = value;
-  else if (unit === 'amps') { r.amps = value; r.volts = other; } else { r.volts = value; r.amps = other; }
+  else { r.amps = value; r.volts = other; }
   return r;
 }
 

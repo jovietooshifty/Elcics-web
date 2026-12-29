@@ -54,7 +54,7 @@ const steps = [
 
   <fieldset>
     <legend>2. Your appliances</legend>
-    <p class="note" id="rating-help">For each appliance, enter how many you have. The power rating is optional, and <strong>watts (W) is best</strong>. You'll find it on the label at the back or side of the appliance. If you only see amps or volts, enter that instead. For an air conditioner you can choose BTU and enter its size, such as 12000. Not sure? Leave it blank. Also add roughly how many hours a day you use it, and whether that is mostly in the day or at night. These are estimates, so a guess is fine.</p>
+    <p class="note" id="rating-help">For each appliance, enter how many you have. The power rating is optional, and <strong>watts (W) is best</strong>. You'll find it on the label at the back or side of the appliance. If you only see amps and volts, choose "Amps and volts" and enter both. For an air conditioner you can choose BTU and enter its size, such as 12000. Not sure? Leave it blank. Also add roughly how many hours a day you use it, and whether that is mostly in the day or at night. These are estimates, so a guess is fine.</p>
     <table class="loads" aria-describedby="rating-help">
       <thead><tr><th scope="col">Appliance</th><th scope="col">Quantity</th><th scope="col">Power rating <span class="b-hint">Optional</span></th><th scope="col">Hours a day <span class="b-hint">Optional</span></th><th scope="col">Used mostly <span class="b-hint">Optional</span></th><th scope="col"><span class="sr">Remove</span></th></tr></thead>
       <tbody id="rows"></tbody>
@@ -71,7 +71,7 @@ const steps = [
       <td class="c-rate"><span class="cell-label" aria-hidden="true">Power rating <span class="b-hint">Optional</span></span>
         <div class="rate">
           <input class="b-input" type="text" inputmode="decimal" data-f="value" maxlength="10" autocomplete="off">
-          <select class="b-input" data-f="unit"><option value="watts">Watts</option><option value="amps">Amps</option><option value="volts">Volts</option><option value="btu">BTU</option></select>
+          <select class="b-input" data-f="unit"><option value="watts">Watts</option><option value="amps">Amps and volts</option><option value="btu">BTU</option></select>
         </div>
         <label class="second" hidden><span data-second></span><input class="b-input" type="text" inputmode="decimal" data-f="other" maxlength="10" autocomplete="off"></label>
       </td>
