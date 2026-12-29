@@ -124,8 +124,11 @@ export function confirmation(q: Quote, ref: string, bill: SentBill | null): { su
   // Two figures at a glance, when there is something to show.
   const tile = (value: string, label: string) => html`<td class="tl tilec" valign="top" style="background:#f4f8f5;border:1px solid #e3ebe5;border-radius:14px;padding:14px 16px;"><div class="tv tx" style="font-size:22px;line-height:28px;font-weight:700;color:#1f2a24;${WRAP}">${value}</div><div class="mu" style="margin-top:2px;font-size:12px;line-height:17px;color:#5a6a60;">${label}</div></td>`;
   const tiles: Safe[] = [];
-  if (q.totalWatts) tiles.push(tile(power(q.totalWatts), 'if everything is on at once'));
-  if (day.counted) tiles.push(tile(`${num(day.kwh, 1)} kWh`, 'a day, from appliances with a rating and hours'));
+  // A total that includes any size worked out from BTU is only a rough figure, so it gets the same ≈ as the line.
+  const wattsAbout = q.items.some(isEstimate) ? '≈ ' : '';
+  const kwhAbout = q.items.some((i) => isEstimate(i) && i.hours) ? '≈ ' : '';
+  if (q.totalWatts) tiles.push(tile(wattsAbout + power(q.totalWatts), 'if everything is on at once'));
+  if (day.counted) tiles.push(tile(`${kwhAbout}${num(day.kwh, 1)} kWh`, 'a day, from appliances with a rating and hours'));
   const gap = html`<td class="sp" width="12" style="width:12px;font-size:0;line-height:0;">&nbsp;</td>`;
 
   const call = (c: { label: string; href: string }) => html`<td class="btnc" style="padding:0 10px 0 0;"><table role="presentation" cellpadding="0" cellspacing="0" width="100%"><tr><td align="center" bgcolor="#f8bd26" style="background:#f8bd26;border-radius:999px;"><a href="${c.href}" style="display:inline-block;padding:13px 22px;font-size:15px;line-height:20px;font-weight:700;color:#1a2b1f;text-decoration:none;white-space:nowrap;">${c.label}</a></td></tr></table></td>`;
@@ -170,6 +173,7 @@ ${q.items.map(item)}
 </table>
 ${tiles.length ? html`<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:12px;border-collapse:separate;"><tr>${tiles.map((t, n) => html`${n ? gap : ''}${t}`)}</tr></table>` : html`<p class="tx" style="margin:12px 0 0;font-size:14px;line-height:21px;color:#1f2a24;">We will work out your total load from the details above.</p>`}
 ${q.unrated ? html`<p class="mu" style="margin:12px 0 0;font-size:13px;line-height:20px;color:#5a6a60;">${q.unrated} ${q.unrated === 1 ? 'appliance has' : 'appliances have'} no power rating yet, so we'll confirm ${q.unrated === 1 ? 'it' : 'those'} with you.</p>` : ''}
+${q.items.some(isEstimate) ? html`<p class="mu" style="margin:12px 0 0;font-size:13px;line-height:20px;color:#5a6a60;">≈ means we worked the size out from the BTU rating, so it is a rough figure. We will check it against the nameplate.</p>` : ''}
 
 ${bills.length ? html`${eyebrow('Your electricity bill')}<p class="tx" style="${`margin:0;font-size:15px;line-height:23px;color:#1f2a24;${WRAP}`}">${bills.map((b, n) => html`${n ? new Safe('<br>') : ''}${b}`)}</p>` : ''}
 ${q.info ? html`${eyebrow('Additional information')}<p class="tx" style="${`margin:0;font-size:15px;line-height:23px;color:#1f2a24;white-space:pre-wrap;${WRAP}`}">${q.info}</p>` : ''}
@@ -188,8 +192,9 @@ ${q.info ? html`${eyebrow('Additional information')}<p class="tx" style="${`marg
     ...(q.location ? [`Location: ${q.location}`] : []), ...(q.pin ? [`Pin location: ${q.pin}`] : []), ...(q.need ? [`What you need: ${q.need}`] : []), '',
     'YOUR APPLIANCES',
     ...q.items.map((i) => { const w = eachWatts(i); return `- ${i.name}, quantity ${i.qty}, rating ${rating(i) || 'none given'}${i.hours ? `, ${num(i.hours, 1)} hours a day` : ''}${useLabel(i) ? `, ${useLabel(i)} (your estimate)` : ''}${w === null ? ', total to be confirmed' : `, total ${isEstimate(i) ? 'about ' : ''}${power(w * i.qty)}`}`; }),
-    q.totalWatts ? `Total if everything is on at once: ${power(q.totalWatts)}` : 'We will work out your total load from the details above.',
+    q.totalWatts ? `Total if everything is on at once: ${q.items.some(isEstimate) ? 'about ' : ''}${power(q.totalWatts)}` : 'We will work out your total load from the details above.',
     ...(q.unrated ? [`${q.unrated} of ${q.items.length} have no power rating yet, so we'll confirm them with you.`] : []),
+    ...(q.items.some(isEstimate) ? ['Where a figure says "about", we worked the size out from the BTU rating, so it is rough. We will check it against the nameplate.'] : []),
     ...(day.counted ? [`About ${num(day.kwh, 1)} kWh a day from the appliances with a rating and hours of use.`] : []),
     ...(bills.length ? ['', 'YOUR ELECTRICITY BILL', ...bills] : []),
     ...(q.info ? ['', 'ADDITIONAL INFORMATION', q.info] : []),
