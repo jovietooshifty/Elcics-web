@@ -28,7 +28,9 @@ const steps = [
 
 <aside class="reach" aria-label="Contact us">
   <p class="reach-title">Rather talk to someone?</p>
-  <p class="reach-nums"><a class="b-btn b-btn-sm b-gold" href={site.phone.href}>{site.phone.label}</a><a class="b-btn b-btn-sm b-gold" href={site.mobile.href}>{site.mobile.label}</a></p>
+  <p class="reach-nums"><a class="b-btn b-btn-sm b-gold" href={site.phone.href} data-copy={site.phone.label}>{site.phone.label}</a><a class="b-btn b-btn-sm b-gold" href={site.mobile.href} data-copy={site.mobile.label}>{site.mobile.label}</a></p>
+  <p class="reach-hint">Click a number to copy it.</p>
+  <p class="sr" id="copy-status" role="status"></p>
 </aside>
 
 <div class="main">
@@ -135,5 +137,6 @@ const steps = [
 
 <script>
   import '../lib/quote-form';
+  import '../lib/copy-phone';
 </script>
 </Base>

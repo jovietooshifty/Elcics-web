@@ -9,6 +9,8 @@
 .reach .reach-title{font:700 20px/26px 'Schibsted Grotesk',sans-serif;letter-spacing:-0.01em;color:#fff}
 .reach .reach-nums{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .reach .reach-nums a{white-space:nowrap;padding-inline:12px}
+.reach .reach-hint{display:none;margin-top:12px;font-size:14px;line-height:20px;color:rgba(255,255,255,.72)}
+@media (hover:hover) and (pointer:fine){.reach .reach-hint{display:block}}
 @media (min-width:1000px){
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:48px;align-items:start}
 .layout .main{grid-column:1;grid-row:1}
